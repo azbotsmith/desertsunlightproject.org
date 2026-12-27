@@ -53,3 +53,23 @@ tbody tr:nth-child(even){background:rgba(255,250,235,.5)}
 
 /* Keep long filenames and source links inside narrow screens */
 .paper-facts dd,.paper-facts dt,.sources,.sources a{overflow-wrap:anywhere}
+
+/* Discrepancy first: side-by-side claim and source comparison */
+.glance{margin:0 0 1.8rem;max-width:52rem}
+.glance-item{font-family:var(--sc);letter-spacing:.1em;color:var(--rust);margin:1rem 0 .35rem}
+.glance-pair{display:grid;grid-template-columns:1fr;border:1px solid var(--ink);background:rgba(255,250,235,.45);margin:0 0 .8rem}
+.glance-side{padding:.75rem .85rem .85rem;min-width:0}
+.glance-side p{margin:.35rem 0 0}
+.glance-side + .glance-side{border-top:1px solid var(--rule)}
+.glance-shown{background:rgba(227,201,166,.28)}
+.glance-label{font-family:var(--sc);letter-spacing:.08em;color:var(--muted);margin:0;font-size:1.02rem}
+.impact{margin:.9rem 0 0;padding:.55rem .8rem;border-left:4px solid var(--rust);background:var(--paper2)}
+.impact-label{font-family:var(--sc);letter-spacing:.1em;color:var(--rust);margin-right:.35rem}
+@media(min-width:720px){
+  .glance-pair{grid-template-columns:1fr 1fr}
+  .glance-side + .glance-side{border-top:0;border-left:1px solid var(--rule)}
+}
+@media(max-width:560px){
+  .glance-label,.glance-item,.impact-label{letter-spacing:.05em}
+  .glance-side{padding:.65rem .7rem .75rem}
+}

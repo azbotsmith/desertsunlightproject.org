@@ -30,6 +30,21 @@
 <div class="page-head"><div class="wrap"><p class="kicker"><a href="/paper-checks/">Paper Checks</a> · Entry 1 · Arizona-linked research</p><h1>Particle diameters in a PFAS treatment study</h1><p>“Photo-electrochemical reduction of PFAS in complex water matrices,” Nature Communications (2026)</p></div></div>
 <main id="main"><div class="wrap">
 
+<section class="glance" aria-labelledby="glance-h">
+<h2 id="glance-h">The discrepancy</h2>
+<div class="glance-pair">
+<div class="glance-side">
+<p class="glance-label">What the paper claims</p>
+<p>The Figure 1 caption describes panel c as the “STEM image, electron diffraction pattern, and Pd particle size distribution of Pd-TiO2 catalyst powders.” The panel is labeled “D = 11.60 ± 5.48 (nm)” and “(n = 50)”.</p>
+</div>
+<div class="glance-side glance-shown">
+<p class="glance-label">What its own data or tables show</p>
+<p>In the Figure 1c source data, the last 31 of the 50 particle diameters, cells B22:B52, match to three decimal places a sequence from NumPy’s random-number generator with seed 1. The printed average diameter uses all 50 values.</p>
+</div>
+</div>
+<p class="impact"><span class="impact-label">Impact</span> Limited to this particle-size panel and the average diameter derived from it. It does not by itself show that the paper’s results on PFAS removal are wrong.</p>
+</section>
+
 <section aria-labelledby="sum-h" class="prose">
 <h2 id="sum-h">Summary</h2>
 <p class="lead">The source data behind Figure 1c of this paper lists 50 palladium particle diameters. The last 31 of those values match, to three decimal places, a sequence produced by NumPy’s random-number generator with seed 1. The paper presents Figure 1c as a particle size distribution from electron microscopy, and the average diameter printed on the figure is calculated from all 50 values.</p>
