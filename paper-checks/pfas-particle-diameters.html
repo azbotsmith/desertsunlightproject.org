@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particle diameters in a PFAS treatment study | Desert Sunlight Project</title>
+<meta name="description" content="Check of the Figure 1c particle diameters in a 2026 Nature Communications PFAS study.">
+<link rel="canonical" href="https://desertsunlightproject.org/paper-checks/pfas-particle-diameters.html">
+<meta name="theme-color" content="#1f1d3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desert Sunlight Project">
+<meta property="og:title" content="Particle diameters in a PFAS treatment study | Desert Sunlight Project">
+<meta property="og:description" content="Check of the Figure 1c particle diameters in a 2026 Nature Communications PFAS study.">
+<meta property="og:url" content="https://desertsunlightproject.org/paper-checks/pfas-particle-diameters.html">
+<meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/paper-checks/paper-checks.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/search.html">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html">Public Dollars</a></li><li><a href="/ai-legislation.html">AI Legislation</a></li><li><a href="/police-records.html">Police Records</a></li><li><a href="/paper-checks/" aria-current="page">Paper Checks</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><p class="kicker"><a href="/paper-checks/">Paper Checks</a> · Entry 1 · Arizona-linked research</p><h1>Particle diameters in a PFAS treatment study</h1><p>“Photo-electrochemical reduction of PFAS in complex water matrices,” Nature Communications (2026)</p></div></div>
+<main id="main"><div class="wrap">
+
+<section aria-labelledby="sum-h" class="prose">
+<h2 id="sum-h">Summary</h2>
+<p class="lead">The source data behind Figure 1c of this paper lists 50 palladium particle diameters. The last 31 of those values match, to three decimal places, a sequence produced by NumPy’s random-number generator with seed 1. The paper presents Figure 1c as a particle size distribution from electron microscopy, and the average diameter printed on the figure is calculated from all 50 values.</p>
+<p>This observation was first reported by <a href="https://blacklight.science/posts/papers-report-rng-data/recipes/PMC13194961/" rel="noopener">Blacklight Science</a> and <a href="https://metascienceobservatory.org/scaling-forensic-metascience/findings/papers/10.1038--s41467-026-71263-9" rel="noopener">Metascience Observatory</a>. We reproduced it independently from the paper’s deposited source data. It describes a discrepancy in one data panel. It is not a finding of misconduct or intent.</p>
+</section>
+
+<section aria-labelledby="paper-h">
+<h2 id="paper-h">The paper</h2>
+<dl class="paper-facts">
+<div><dt>Title</dt><dd><a href="https://doi.org/10.1038/s41467-026-71263-9" rel="noopener">Photo-electrochemical reduction of PFAS in complex water matrices</a></dd></div>
+<div><dt>Journal</dt><dd>Nature Communications, volume 17, article 4550 (2026). Published 28 March 2026. DOI 10.1038/s41467-026-71263-9</dd></div>
+<div><dt>Authors</dt><dd>Yunqiao Guan, Ankush Jain, Xiaotian Xu, Aidan Francis Meese, Yu Yan, Jae-Hong Kim, Christopher Muhich and Yang Yang</dd></div>
+<div><dt>Institutions</dt><dd>Clarkson University; Arizona State University (Ankush Jain, Yu Yan and Christopher Muhich); Yale University</dd></div>
+<div><dt>Source data</dt><dd>Supplementary file 41467_2026_71263_MOESM5_ESM.xlsx, sheet “Fig. 1c”, column “Particle Diameter (nm)”, cells B3:B52</dd></div>
+<div><dt>Open-access copy</dt><dd><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13194961/" rel="noopener">PubMed Central, PMC13194961</a></dd></div>
+</dl>
+</section>
+
+<section aria-labelledby="cmp-h">
+<h2 id="cmp-h">The comparison</h2>
+<div class="prose"><p>Each square below is one of the 50 deposited diameters, in spreadsheet order. The first 19 (B3:B21) do not follow the generator sequence. The last 31 (B22:B52) each equal a value from that sequence.</p></div>
+<figure class="cmp">
+<figcaption id="strip-cap">Figure 1c source data: 50 particle diameters, cells B3 to B52</figcaption>
+<ol class="strip" aria-labelledby="strip-cap">
+<li class="o"><span class="rn">B3</span><span class="vv">5.903</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B4</span><span class="vv">6.595</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B5</span><span class="vv">7.843</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B6</span><span class="vv">3.431</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B7</span><span class="vv">23.904</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B8</span><span class="vv">21.524</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B9</span><span class="vv">14.046</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B10</span><span class="vv">10.058</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B11</span><span class="vv">16.995</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B12</span><span class="vv">19.092</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B13</span><span class="vv">11.805</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B14</span><span class="vv">8.348</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B15</span><span class="vv">10.665</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B16</span><span class="vv">5.903</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B17</span><span class="vv">7.654</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B18</span><span class="vv">3.424</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B19</span><span class="vv">12.337</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B20</span><span class="vv">17.901</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="o"><span class="rn">B21</span><span class="vv">3.574</span><span class="vh"> does not follow this generator sequence</span></li>
+<li class="m"><span class="rn">B22</span><span class="vv">20.934</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B23</span><span class="vv">8.635</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B24</span><span class="vv">9.095</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B25</span><span class="vv">6.099</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B26</span><span class="vv">16.76</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B27</span><span class="vv">21.596</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B28</span><span class="vv">7.813</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B29</span><span class="vv">13.755</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B30</span><span class="vv">10.628</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B31</span><span class="vv">20.042</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B32</span><span class="vv">0.669</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B33</span><span class="vv">10.227</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B34</span><span class="vv">9.888</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B35</span><span class="vv">18.236</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B36</span><span class="vv">5.951</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B37</span><span class="vv">11.052</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B38</span><span class="vv">7.172</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B39</span><span class="vv">12.232</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B40</span><span class="vv">15.205</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B41</span><span class="vv">5.947</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B42</span><span class="vv">18.296</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B43</span><span class="vv">16.959</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B44</span><span class="vv">14.764</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B45</span><span class="vv">16.955</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B46</span><span class="vv">8.239</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B47</span><span class="vv">11.324</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B48</span><span class="vv">6.853</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B49</span><span class="vv">10.527</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B50</span><span class="vv">14.917</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B51</span><span class="vv">8.196</span><span class="vh"> matches the generator</span></li>
+<li class="m"><span class="rn">B52</span><span class="vv">9.818</span><span class="vh"> matches the generator</span></li>
+</ol>
+<ul class="legend">
+<li><span class="sw o" aria-hidden="true"></span>B3:B21, 19 values that do not follow this generator sequence</li>
+<li><span class="sw m" aria-hidden="true"></span>B22:B52, 31 values that match the generator</li>
+</ul>
+</figure>
+
+<div class="recipe prose">
+<h3>The generator recipe</h3>
+<p>Starting NumPy’s legacy random generator with seed 1 and drawing standard normal values <i>z</i>, the formula <span class="mono">round(12 + 5.5 × z, 3)</span> reproduces all 31 deposited values in B22:B52. The recipe uses 32 draws. Draw number 5 would have produced a negative diameter (-0.658 nm) and does not appear in the deposited column; the remaining 31 draws line up with the 31 deposited values in order.</p>
+</div>
+
+<div class="tablewrap" role="region" aria-labelledby="tbl-cap" tabindex="0">
+<table>
+<caption id="tbl-cap">Deposited diameters in B22:B52 compared with the NumPy seed 1 sequence</caption>
+<thead><tr><th scope="col">Cell</th><th scope="col">Generator draw</th><th scope="col">Deposited (nm)</th><th scope="col">Generated (nm)</th><th scope="col">Match to 3 decimals</th></tr></thead>
+<tbody>
+<tr><th scope="row">B22</th><td>0</td><td>20.934</td><td>20.934</td><td>Yes</td></tr>
+<tr><th scope="row">B23</th><td>1</td><td>8.635</td><td>8.635</td><td>Yes</td></tr>
+<tr><th scope="row">B24</th><td>2</td><td>9.095</td><td>9.095</td><td>Yes</td></tr>
+<tr><th scope="row">B25</th><td>3</td><td>6.099</td><td>6.099</td><td>Yes</td></tr>
+<tr><th scope="row">B26</th><td>4</td><td>16.76</td><td>16.76</td><td>Yes</td></tr>
+<tr><th scope="row">B27</th><td>6</td><td>21.596</td><td>21.596</td><td>Yes</td></tr>
+<tr><th scope="row">B28</th><td>7</td><td>7.813</td><td>7.813</td><td>Yes</td></tr>
+<tr><th scope="row">B29</th><td>8</td><td>13.755</td><td>13.755</td><td>Yes</td></tr>
+<tr><th scope="row">B30</th><td>9</td><td>10.628</td><td>10.628</td><td>Yes</td></tr>
+<tr><th scope="row">B31</th><td>10</td><td>20.042</td><td>20.042</td><td>Yes</td></tr>
+<tr><th scope="row">B32</th><td>11</td><td>0.669</td><td>0.669</td><td>Yes</td></tr>
+<tr><th scope="row">B33</th><td>12</td><td>10.227</td><td>10.227</td><td>Yes</td></tr>
+<tr><th scope="row">B34</th><td>13</td><td>9.888</td><td>9.888</td><td>Yes</td></tr>
+<tr><th scope="row">B35</th><td>14</td><td>18.236</td><td>18.236</td><td>Yes</td></tr>
+<tr><th scope="row">B36</th><td>15</td><td>5.951</td><td>5.951</td><td>Yes</td></tr>
+<tr><th scope="row">B37</th><td>16</td><td>11.052</td><td>11.052</td><td>Yes</td></tr>
+<tr><th scope="row">B38</th><td>17</td><td>7.172</td><td>7.172</td><td>Yes</td></tr>
+<tr><th scope="row">B39</th><td>18</td><td>12.232</td><td>12.232</td><td>Yes</td></tr>
+<tr><th scope="row">B40</th><td>19</td><td>15.205</td><td>15.205</td><td>Yes</td></tr>
+<tr><th scope="row">B41</th><td>20</td><td>5.947</td><td>5.947</td><td>Yes</td></tr>
+<tr><th scope="row">B42</th><td>21</td><td>18.296</td><td>18.296</td><td>Yes</td></tr>
+<tr><th scope="row">B43</th><td>22</td><td>16.959</td><td>16.959</td><td>Yes</td></tr>
+<tr><th scope="row">B44</th><td>23</td><td>14.764</td><td>14.764</td><td>Yes</td></tr>
+<tr><th scope="row">B45</th><td>24</td><td>16.955</td><td>16.955</td><td>Yes</td></tr>
+<tr><th scope="row">B46</th><td>25</td><td>8.239</td><td>8.239</td><td>Yes</td></tr>
+<tr><th scope="row">B47</th><td>26</td><td>11.324</td><td>11.324</td><td>Yes</td></tr>
+<tr><th scope="row">B48</th><td>27</td><td>6.853</td><td>6.853</td><td>Yes</td></tr>
+<tr><th scope="row">B49</th><td>28</td><td>10.527</td><td>10.527</td><td>Yes</td></tr>
+<tr><th scope="row">B50</th><td>29</td><td>14.917</td><td>14.917</td><td>Yes</td></tr>
+<tr><th scope="row">B51</th><td>30</td><td>8.196</td><td>8.196</td><td>Yes</td></tr>
+<tr><th scope="row">B52</th><td>31</td><td>9.818</td><td>9.818</td><td>Yes</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">Draw numbers count from 0. Draw 5 is the skipped negative value, so cells B27 onward correspond to draws 6 to 31.</p>
+</section>
+
+<section aria-labelledby="fig-h" class="prose">
+<h2 id="fig-h">What the paper says about Figure 1c</h2>
+<p>The article states that scanning transmission electron microscopy (STEM) imaging “confirmed the presence of Pd nanoparticles (NPs) embedded in the TiO<sub>2</sub> matrix,” and that “The average diameter of Pd NPs is 11.6 nm.” The Figure 1 caption describes panel c as the “STEM image, electron diffraction pattern, and Pd particle size distribution of Pd-TiO<sub>2</sub> catalyst powders.”</p>
+<p>The panel is labeled “D = 11.60 ± 5.48 (nm)” and “(n = 50)”. The mean of all 50 deposited values is 11.5957 nm, and their population standard deviation is 5.4802 nm, which rounds to the printed 11.60 ± 5.48. The histogram counts in the same source-data sheet also add up to 50. The printed summary and the histogram therefore include the 31 values that match the generator.</p>
+</section>
+
+<section aria-labelledby="fund-h" class="prose">
+<h2 id="fund-h">Funding credited by the paper</h2>
+<p>The acknowledgements credit:</p>
+<ul>
+<li>the National Alliance for Water Innovation (NAWI), funded by the U.S. Department of Energy, under Funding Opportunity Announcement Number DE-FOA-0001905;</li>
+<li>the U.S. Department of Defense Environmental Security Technology Certification Program (ESTCP), project number ER24-8922;</li>
+<li>the New York State Center of Excellence Healthy Water Solutions, project number C240175.</li>
+</ul>
+<p>DE-FOA-0001905 is a funding opportunity number, not an award number. We have not verified amounts awarded to the authors’ institutions under these credits, and we do not attribute any program-wide funding total to this paper.</p>
+<p>We found no government guideline, regulation, agency report or policy document that relies on this paper. The works citing it that we reviewed are journal articles and reviews. This was not an exhaustive search of agency websites.</p>
+</section>
+
+<section aria-labelledby="status-h" class="prose">
+<h2 id="status-h">Status</h2>
+<ul>
+<li><strong>Original flags.</strong> <a href="https://blacklight.science/posts/papers-report-rng-data/recipes/PMC13194961/" rel="noopener">Blacklight Science</a> and <a href="https://metascienceobservatory.org/scaling-forensic-metascience/findings/papers/10.1038--s41467-026-71263-9" rel="noopener">Metascience Observatory</a> reported the match.</li>
+<li><strong>Author response.</strong> Metascience Observatory records that the authors were emailed on 16 December 2026 and responded on 17 December 2026. The text of that response is not public, so we cannot say whether it explains the values.</li>
+<li><strong>Publication record.</strong> As of the morning of 27 December 2026, we found no correction, retraction or expression of concern for this paper.</li>
+</ul>
+</section>
+
+<section aria-labelledby="lim-h" class="prose">
+<h2 id="lim-h">Limits of this observation</h2>
+<ul>
+<li>It concerns the particle-size panel in Figure 1c and the average diameter derived from it. It does not by itself show that the paper’s results on PFAS removal are wrong.</li>
+<li>The matching values could have an innocent explanation, such as placeholder values left in the source-data file, or a simulation that was not described. We have not established how the values were produced.</li>
+<li>It is not a finding about the authors’ intent.</li>
+<li>The first 19 values do not follow this generator sequence. We have not determined whether they, or the rest of the paper’s data, are measurements.</li>
+</ul>
+</section>
+
+<section aria-labelledby="src-h" class="prose">
+<h2 id="src-h">Sources</h2>
+<ol class="sources">
+<li>Article: <a href="https://doi.org/10.1038/s41467-026-71263-9" rel="noopener">doi.org/10.1038/s41467-026-71263-9</a>; open-access text at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13194961/" rel="noopener">PMC13194961</a>.</li>
+<li>Source data: Nature Communications supplementary file 41467_2026_71263_MOESM5_ESM.xlsx, sheet “Fig. 1c”.</li>
+<li>Blacklight Science, recipe for this paper: <a href="https://blacklight.science/posts/papers-report-rng-data/recipes/PMC13194961/" rel="noopener">blacklight.science</a>.</li>
+<li>Metascience Observatory, findings page for this paper: <a href="https://metascienceobservatory.org/scaling-forensic-metascience/findings/papers/10.1038--s41467-026-71263-9" rel="noopener">metascienceobservatory.org</a>.</li>
+</ol>
+</section>
+
+<section aria-labelledby="corr-h">
+<h2 id="corr-h">Corrections</h2>
+<div class="note"><p>If you see an error on this page, or have information that changes it, including an explanation from the authors, write to <a href="mailto:hello@azbotsmith.com">hello@azbotsmith.com</a>. Please include the page and the original source if you have it. See also <a href="/contact.html">Contact</a>.</p></div>
+<p><a href="/paper-checks/">Back to Paper Checks</a></p>
+</section>
+
+</div></main>
+
+<footer class="site"><div class="wrap row">
+<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
+<p>Mesa, Arizona · Founded by D.A. Williams</p>
+</div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
+</body>
+</html>

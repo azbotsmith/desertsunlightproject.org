@@ -286,15 +286,28 @@ def projects():
         ("Civic Watch", "/civic-watch.html", None),
         ("AI Legislation", "/ai-legislation.html", None),
         ("Errors and Questions", "/errors-and-questions.html", None),
+        ("Paper Checks", "/paper-checks/", None),
     ]
     for name, url, desc in sections:
-        page = (ROOT / url.lstrip("/")).read_text()
+        rel = url.lstrip("/")
+        page_path = ROOT / rel
+        if page_path.is_dir():
+            page_path = page_path / "index.html"
+        page = page_path.read_text()
         if desc is None:
             m = re.search(r'<meta name="description" content="([^"]*)"', page)
             desc = clean(m.group(1)) if m else ""
         out.append({"d": "projects", "dl": "Projects · Desert Sunlight Project section", "t": name, "sn": desc,
                     "u": url, "ul": "Open " + name,
                     "k": (name + " " + desc + " desert sunlight project").lower()})
+    entries_dir = ROOT / "paper-checks"
+    if entries_dir.is_dir():
+        index = (entries_dir / "index.html").read_text()
+        for m in re.finditer(r'<li class="entry">\s*<p class="tag">(.*?)</p>\s*<h3><a href="([^"]+)">(.*?)</a></h3>\s*<p>(.*?)</p>', index, re.S):
+            tag, url, title, summary = (clean(m.group(1)), m.group(2), clean(m.group(3)), clean(m.group(4)))
+            out.append({"d": "projects", "dl": "Paper Checks · " + tag, "t": title, "sn": summary,
+                        "u": url, "ul": "Read this Paper Checks entry",
+                        "k": (title + " " + tag + " " + summary + " paper checks desert sunlight project").lower()})
     return out
 
 
