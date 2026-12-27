@@ -7,6 +7,7 @@ Reads only files already in this repository and writes search/index.json:
   - data/civic-watch.json               Civic Watch dispatches
   - errors-and-questions.html           Errors and Questions entries
   - data/ai-legislation.json            Arizona AI Legislation records
+  - data/police-records.json            AZPOST final actions (Police Records)
   - tools.html / index.html             Desert Sunlight Project tools and sections (Projects)
 
 Usage:
@@ -297,6 +298,39 @@ def projects():
     return out
 
 
+def police_records():
+    """Final AZPOST Board actions from data/police-records.json (the Police Records section)."""
+    path = ROOT / "data" / "police-records.json"
+    if not path.exists():
+        return []
+    d = json.loads(path.read_text())
+    out = []
+    for r in d["records"]:
+        rid = r.get("id") or "case-%s-%s" % (r["caseNumber"].replace("/", "-"), r["meetingDate"])
+        vol = r["action"] == "Voluntary relinquishment"
+        sn = r["actionDetail"]
+        if vol:
+            sn += " Listed under voluntary relinquishments, which the minutes say were made without admitting to any misconduct."
+        elif r.get("conduct"):
+            sn += " Conduct described in the Integrity Bulletin: " + r["conduct"].strip()
+        rec = {
+            "d": "police",
+            "dl": "Police Records · " + r["action"],
+            "t": r["officer"],
+            "m": "%s · Case %s · Board meeting %s" % (r["agency"], r["caseNumber"], r["meetingLabel"]),
+            "sn": sn,
+            "u": "/police-records.html#" + rid,
+            "ul": "View in Police Records",
+            "p": r["minutesUrl"],
+            "pl": "Official minutes (PDF)",
+        }
+        k = " ".join([r["officer"], r["caseNumber"], r["agency"], r["action"], r["actionDetail"],
+                      r.get("conduct") or "", r["meetingLabel"], "arizona police records azpost peace officer"])
+        rec["k"] = " ".join(k.lower().split())
+        out.append(rec)
+    return out
+
+
 def build():
     med, mfull = public_dollars("public-dollars/data/medicare.json", "medicare")
     gra, gfull = public_dollars("public-dollars/data/grants.json", "grants")
@@ -304,11 +338,12 @@ def build():
     eq = errors_questions()
     ai = ai_legislation()
     pr = projects()
-    records = med + gra + cw + eq + ai + pr
+    po = police_records()
+    records = med + gra + cw + eq + ai + pr + po
     counts = {
         "medicare": len(med), "grants": len(gra), "civic": len(cw) + len(eq),
         "civic_dispatches": len(cw), "errors_questions": len(eq),
-        "ai": len(ai), "projects": len(pr), "all": len(records),
+        "ai": len(ai), "projects": len(pr), "police": len(po), "all": len(records),
     }
     mari = {
         "medicare": sum(1 for s in mfull["suppliers"] if s.get("county") == "013"),
@@ -322,6 +357,7 @@ def build():
             "errors_questions": "errors-and-questions.html",
             "ai": "data/ai-legislation.json",
             "projects": "tools.html and the section pages",
+            "police": "data/police-records.json",
         },
         "counts": counts,
         "maricopa_counts": mari,

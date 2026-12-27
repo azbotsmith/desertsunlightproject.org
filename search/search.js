@@ -13,7 +13,7 @@
   var exList = document.getElementById('s-ex-list');
   var coverage = document.getElementById('s-coverage');
   var PAGE = 25;
-  var DS_NAMES = { all: 'All', medicare: 'Medicare DMEPOS', grants: 'USASpending', civic: 'Civic Watch', ai: 'AI Legislation', projects: 'Projects' };
+  var DS_NAMES = { all: 'All', medicare: 'Medicare DMEPOS', grants: 'USASpending', civic: 'Civic Watch', ai: 'AI Legislation', projects: 'Projects', police: 'Police Records' };
   var EXAMPLES = ['Mesa', 'Phoenix', 'Scottsdale', 'Tucson', 'Security Building', 'data center'];
 
   var records = [];
@@ -133,7 +133,7 @@
   function breakdown(res) {
     var n = {};
     res.forEach(function (r) { n[r.d] = (n[r.d] || 0) + 1; });
-    return ['medicare', 'grants', 'civic', 'ai', 'projects'].filter(function (d) { return n[d]; })
+    return ['medicare', 'grants', 'civic', 'ai', 'police', 'projects'].filter(function (d) { return n[d]; })
       .map(function (d) { return DS_NAMES[d] + ' ' + fmt(n[d]); }).join(' · ');
   }
 
@@ -219,6 +219,7 @@
       ['grants', 'USASpending', 'Federal assistance awards to Arizona recipient addresses, FY2024–FY2025, from the <a href="/public-dollars.html?dataset=grants">Public Dollars</a> dataset.'],
       ['civic', 'Civic Watch', '<a href="/civic-watch.html">Civic Watch</a> dispatches (' + fmt(counts.civic_dispatches) + ') and <a href="/errors-and-questions.html">Errors and Questions</a> entries (' + fmt(counts.errors_questions) + ').'],
       ['ai', 'AI Legislation', 'Arizona state AI bills, federal AI bills tied to Arizona, Arizona legislators and members of Congress, and AI court cases, from <a href="/ai-legislation.html">AI Legislation</a>.'],
+      ['police', 'Police Records', 'Final actions on peace officer certification by the Arizona Peace Officer Standards and Training Board (AZPOST), from <a href="/police-records.html">Police Records</a>. This is a partial set. Voluntary relinquishments are listed separately because the minutes say they were made without admitting to any misconduct.'],
       ['projects', 'Projects', 'The Desert Sunlight Project tools (ZombieLaws.org, Dangerous Munitions Near Me and Buried Risk Reports) and the sections of this site.']
     ];
     coverage.innerHTML = rows.map(function (r) {
