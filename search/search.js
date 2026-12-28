@@ -220,7 +220,7 @@
       ['civic', 'Civic Watch', '<a href="/civic-watch.html">Civic Watch</a> dispatches (' + fmt(counts.civic_dispatches) + ') and <a href="/errors-and-questions.html">Errors and Questions</a> entries (' + fmt(counts.errors_questions) + ').'],
       ['ai', 'AI Legislation', 'Arizona state AI bills, federal AI bills tied to Arizona, Arizona legislators and members of Congress, and AI court cases, from <a href="/ai-legislation.html">AI Legislation</a>.'],
       ['police', 'Police Records', 'Final actions on peace officer certification by the Arizona Peace Officer Standards and Training Board (AZPOST), from <a href="/police-records.html">Police Records</a>. This is a partial set. Voluntary relinquishments are listed separately because the minutes say they were made without admitting to any misconduct.'],
-      ['projects', 'Projects', 'The Desert Sunlight Project tools (ZombieLaws.org, Dangerous Munitions Near Me and Buried Risk Reports) and the sections of this site.']
+      ['projects', 'Projects', 'The Desert Sunlight Project tools (ZombieLaws.org and Dangerous Munitions Near Me) and the sections of this site.']
     ];
     coverage.innerHTML = rows.map(function (r) {
       return '<li><strong>' + r[1] + '</strong> (' + fmt(counts[r[0]]) + ' records): ' + r[2] + '</li>';

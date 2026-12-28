@@ -271,7 +271,7 @@ def projects():
     found = {}
     for m in re.finditer(r'<article class="tool"[^>]*>.*?<h2[^>]*>(.*?)</h2><p>(.*?)</p>.*?<a class="btn" href="(http[^"]+)"', tools, re.S):
         found[clean(m.group(1))] = (clean(m.group(2)), m.group(3))
-    tags = {"ZombieLaws.org": "Laws", "Dangerous Munitions Near Me": "Hazards", "Buried Risk Reports": "Data"}
+    tags = {"ZombieLaws.org": "Laws", "Dangerous Munitions Near Me": "Hazards"}
     out = []
     for name, tag in tags.items():
         if name not in found:
