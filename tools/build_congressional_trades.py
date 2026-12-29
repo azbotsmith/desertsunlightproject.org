@@ -614,10 +614,10 @@ def page(name, title, subtitle, path, desc):
     return shell
 
 outputs = {
- "index.html":page("index.template.html","Congressional Stock Trades",
-   "Look up reported trades by members of Congress and see which ones happened near related government actions.",
+ "index.html":page("index.template.html","Buy Low, Legislate High",
+   "Congressional stock trades: look up reported trades by members of Congress and see which ones happened near related government actions.",
    "/congressional-trades/","Searchable public disclosures of congressional trades, with links to the original filings."),
- "how-this-works.html":page("how-this-works.template.html","How Congressional Stock Trades Works",
+ "how-this-works.html":page("how-this-works.template.html","How Buy Low, Legislate High Works",
    "Where the records come from, how trades are flagged, and what these records cannot tell us.",
    "/congressional-trades/how-this-works.html","Plain-English explanation of the sources, flagging rules, and limits of the congressional stock trades tool."),
  "data.json":json.dumps(data,ensure_ascii=False,separators=(",",":"))
