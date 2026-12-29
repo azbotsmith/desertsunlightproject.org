@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congressional Stock Trades | Desert Sunlight Project</title>
+<meta name="description" content="Searchable public disclosures of congressional trades, with links to the original filings.">
+<link rel="canonical" href="https://desertsunlightproject.org/congressional-trades/">
+<meta name="theme-color" content="#1f1d3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desert Sunlight Project">
+<meta property="og:title" content="Congressional Stock Trades | Desert Sunlight Project">
+<meta property="og:description" content="Searchable public disclosures of congressional trades, with links to the original filings.">
+<meta property="og:url" content="https://desertsunlightproject.org/congressional-trades/">
+<meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/congressional-trades/trades.css">
+<style>
+/* Each source link on its own line */
+.sources .sl{display:block;margin:.15rem 0 0 0}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/search.html">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html">Public Dollars</a></li><li><a href="/ai-legislation.html">AI Legislation</a></li><li><a href="/police-records.html">Police Records</a></li><li><a href="/paper-checks/">Paper Checks</a></li><li><a href="/record-checks/">Record Checks</a></li><li><a href="/east-mesa-data-centers/">East Mesa Data Centers</a></li><li><a href="/shady-deals-under-the-sun/">Shady Deals Under the Sun</a></li><li><a href="/congressional-trades/" aria-current="page">Congressional Stock Trades</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>Congressional Stock Trades</h1><p>Look up reported trades by members of Congress and see which ones happened near related government actions.</p></div></div>
+<main id="main"><div class="wrap ct">
+<nav class="ct-links" aria-label="Congressional Stock Trades"><a href="/congressional-trades/" aria-current="page">Search trades and flags</a><a href="/congressional-trades/how-this-works.html">How this works</a></nav>
+<div class="note ct-note"><p><strong>A flag is a timing question, not an accusation or proof of wrongdoing.</strong> It means a reported trade happened within 30 days of a government action involving the company or its industry.</p></div>
+<p class="ct-draft">Only flags a reviewer has checked are shown: 3 stronger and 19 weaker. Flags still waiting for review are not shown yet.</p>
+<p>This collection contains 25,685 reported trades from 181 members of Congress, dated December 30, 2024 through December 26, 2026. Most amounts are reported as ranges. Each entry links to the filing it came from.</p>
+
+<section aria-labelledby="search-h">
+<h2 id="search-h">Search the records</h2>
+<form id="ct-form" class="ct-form" role="search">
+<fieldset class="ct-views"><legend>Show</legend>
+<label><input type="radio" name="view" value="flags" checked> Flagged trades (22)</label>
+<label><input type="radio" name="view" value="all"> All reported trades (25,685)</label>
+</fieldset>
+<div class="ct-search"><label for="ct-q">Search by member, company, stock symbol, or government action</label><input id="ct-q" type="search" autocomplete="off" placeholder="For example: Microsoft, MSFT, or defense"></div>
+<div class="ct-az">
+<button type="button" id="ct-az" aria-pressed="false">Arizona delegation only</button>
+<span id="ct-az-info">One current Arizona member appears in these records: Rep. Greg Stanton (2 trades).</span>
+</div>
+<div class="ct-grid">
+<label>Member<select id="ct-member"><option value="">All members</option></select></label>
+<label>State<select id="ct-state"><option value="">All states</option></select></label>
+<label>House or Senate<select id="ct-chamber"><option value="">Both</option><option value="House">House</option><option value="Senate">Senate</option></select></label>
+<label>Party<select id="ct-party"><option value="">All parties</option><option value="D">Democratic</option><option value="R">Republican</option><option value="I">Independent</option></select></label>
+<label>Type of trade<select id="ct-type"><option value="">All types</option><option value="buy">Purchase</option><option value="sell">Sale</option><option value="exchange">Exchange</option><option value="unknown">Unclear entry</option></select></label>
+<label>Whose account<select id="ct-owner"><option value="">All accounts</option><option value="Member">Member</option><option value="Spouse">Spouse</option><option value="Joint">Joint</option><option value="Dependent child">Dependent child</option></select></label>
+<label>Year of trade<select id="ct-year"><option value="">All years</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+<label>Reported amount<select id="ct-size"><option value="">All amounts</option><option value="large">Range starts at $50,001 or more</option><option value="small">Below $50,001</option></select></label>
+<label class="ct-flag-only">Government action<select id="ct-kind"><option value="">All government actions</option></select></label>
+<label class="ct-flag-only">How it matched<select id="ct-match"><option value="">All matches</option><option value="company">Company identified</option><option value="industry">Industry term only</option></select></label>
+<label class="ct-flag-only">Review status<select id="ct-review"><option value="">All review statuses</option><option value="keep">Reviewed: kept</option><option value="weak">Weak link</option></select></label>
+<label id="ct-all-flag-label" hidden>Flags<select id="ct-flagged"><option value="">All reported trades</option><option value="yes">Part of a displayed flag</option><option value="no">No displayed flag</option></select></label>
+<label>Sort by<select id="ct-sort"><option value="rank">Flag order</option><option value="new">Newest trade first</option><option value="old">Oldest trade first</option><option value="amount">Largest reported amount first</option><option value="member">Member name</option></select></label>
+</div>
+<div class="ct-actions"><button type="reset" id="ct-reset">Clear all filters</button></div>
+</form>
+
+<div id="ct-az-panel" class="ct-az-panel" hidden>
+<p><strong>Arizona delegation.</strong> Greg Stanton, House District 4, is the only current Arizona senator or representative with trades in this collection. The other current Arizona members have no reported trades here. That does not establish that they made no trades. <a href="/congressional-trades/how-this-works.html#arizona">See the full Arizona delegation</a>.</p>
+</div>
+
+<p id="ct-explain" class="ct-small"></p>
+<p id="ct-count" role="status" aria-live="polite">Loading records…</p>
+<nav class="ct-pages" aria-label="Table pages, top"><button type="button" class="ct-prev">Previous</button><span class="ct-page"></span><button type="button" class="ct-next">Next</button></nav>
+<table id="ct-table">
+<caption class="ct-sr">Reported congressional trades</caption>
+<thead><tr><th scope="col">Member and account</th><th scope="col">Trade</th><th scope="col" id="ct-context-h">Government action and question</th><th scope="col">Source</th></tr></thead>
+<tbody id="ct-body"></tbody>
+</table>
+<nav class="ct-pages" aria-label="Table pages, bottom"><button type="button" class="ct-prev">Previous</button><span class="ct-page"></span><button type="button" class="ct-next">Next</button></nav>
+<noscript><p>Searching and filtering require JavaScript. You can browse the original records at the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House Clerk</a> or <a href="https://efdsearch.senate.gov/search/">Senate electronic financial disclosures</a>.</p></noscript>
+</section>
+<section class="ct-section"><h2>Found an error?</h2><p>Write to <a href="mailto:hello@azbotsmith.com">hello@azbotsmith.com</a> and name the entry and, if possible, the original filing.</p></section>
+
+</div></main>
+
+
+<footer class="site"><div class="wrap row">
+<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
+<p>Mesa, Arizona · Founded by D.A. Williams</p>
+</div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
+<script src="/congressional-trades/trades.js" defer></script>
+</body>
+</html>

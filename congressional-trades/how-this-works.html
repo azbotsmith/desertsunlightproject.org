@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Congressional Stock Trades Works | Desert Sunlight Project</title>
+<meta name="description" content="Plain-English explanation of the sources, flagging rules, and limits of the congressional stock trades tool.">
+<link rel="canonical" href="https://desertsunlightproject.org/congressional-trades/how-this-works.html">
+<meta name="theme-color" content="#1f1d3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Desert Sunlight Project">
+<meta property="og:title" content="How Congressional Stock Trades Works | Desert Sunlight Project">
+<meta property="og:description" content="Plain-English explanation of the sources, flagging rules, and limits of the congressional stock trades tool.">
+<meta property="og:url" content="https://desertsunlightproject.org/congressional-trades/how-this-works.html">
+<meta property="og:image" content="https://desertsunlightproject.org/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/congressional-trades/trades.css">
+<style>
+/* Each source link on its own line */
+.sources .sl{display:block;margin:.15rem 0 0 0}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34">Desert Sunlight Project</a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/about.html">About</a></li><li><a href="/tools.html">Tools</a></li><li><a href="/search.html">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li><li><a href="/public-dollars.html">Public Dollars</a></li><li><a href="/ai-legislation.html">AI Legislation</a></li><li><a href="/police-records.html">Police Records</a></li><li><a href="/paper-checks/">Paper Checks</a></li><li><a href="/record-checks/">Record Checks</a></li><li><a href="/east-mesa-data-centers/">East Mesa Data Centers</a></li><li><a href="/shady-deals-under-the-sun/">Shady Deals Under the Sun</a></li><li><a href="/congressional-trades/" aria-current="page">Congressional Stock Trades</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li><li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>
+</div></header>
+
+<div class="page-head"><div class="wrap"><h1>How Congressional Stock Trades Works</h1><p>Where the records come from, how trades are flagged, and what these records cannot tell us.</p></div></div>
+<main id="main"><div class="wrap ct">
+<nav class="ct-links" aria-label="Congressional Stock Trades"><a href="/congressional-trades/">Search trades and flags</a><a href="/congressional-trades/how-this-works.html" aria-current="page">How this works</a></nav>
+<article class="ct-prose">
+<div class="note ct-note"><p><strong>A flag is a timing question, not an accusation or proof of wrongdoing.</strong> Finding two events close together in time does not show that one caused the other or that anyone used information the public did not have.</p></div>
+<p class="ct-draft">Only flags a reviewer has checked are shown: 3 stronger and 19 weaker. Flags still waiting for review are not shown yet.</p>
+
+<section><h2>Where the data comes from</h2>
+<p>Under a federal law called the STOCK Act, members of Congress report purchases, sales, and exchanges of stocks, bonds, and similar investments when a trade is worth more than $1,000. This includes trades by a member's spouse and dependent children.</p>
+<p>The report is due within 30 days after the member learns of the trade, and no later than 45 days after the trade. Some reports are filed later than that. Members usually report a dollar range, such as $50,001 to $100,000, rather than the exact amount.</p>
+<p>We collected these reports from the two offices that publish them:</p>
+<ul>
+<li>House of Representatives: <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">Clerk of the House financial disclosures</a></li>
+<li>Senate: <a href="https://efdsearch.senate.gov/search/">Senate Electronic Financial Disclosure (eFD)</a>, the Senate's online filing system</li>
+<li>Reporting rules: <a href="https://www.govinfo.gov/content/pkg/USCODE-2023-title5/html/USCODE-2023-title5-partIII-subpartB-chap131-subchapI-sec13105.htm">U.S. Code, section 13105 of title 5</a></li>
+</ul>
+<p>The collection has 25,685 entries from 181 members, with trade dates from December 30, 2024 through December 26, 2026. It also contains some related investments, such as bonds and funds, because those appear in the same reports. Two entries that appear to be account headings are marked as unclear.</p>
+<p>We read most House reports directly from their files. For many scanned paper reports and for Senate reports, we used copies typed out by a public data project called kadoa. Every entry still links to the official House or Senate filing.</p>
+<p>Government actions come from official records: House and Senate committee meetings, federal rules and proposed rules, presidential documents, federal contract records from <a href="https://www.usaspending.gov/">USAspending</a>, and drug approvals from the Food and Drug Administration (FDA).</p>
+</section>
+
+<section><h2>How a trade gets flagged</h2>
+<p>A computer checks purchases and sales of stocks and stock options (contracts whose value depends on a stock). A trade must meet both of the first two conditions below to get a flag.</p>
+<ol>
+<li><strong>Size.</strong> The reported amount range must start at $50,001 or more. 1,047 trades meet this condition.</li>
+<li><strong>A related government action nearby.</strong> We look for a government action from 30 days before the trade through 30 days after it. The action's title, or in some cases the agency or description, must name the company, give its stock symbol (the short code used to identify a stock, such as MSFT for Microsoft), or mention its specific industry. For example, a trade in a computer-chip company can match a meeting about computer chips. Federal contracts and drug approvals match only the company named in that record.</li>
+</ol>
+<p><strong>Price movement affects the order, not whether a trade is flagged.</strong> We compare the stock's price change over the 30 days after the trade with the S&amp;P 500, a measure of the stock prices of about 500 large U.S. companies. We use the daily prices from Yahoo Finance and a fund called SPY, which follows the S&amp;P 500.</p>
+<p>The table shows the difference in percentage points. For example, if a stock rose 8% and the S&amp;P 500 rose 3%, the difference is +5 percentage points. If prices are missing, the table says so.</p>
+<p>Flags are ordered by a score. A flag moves up when the trade and government action are closer in time, when the trade came before the action, when the action identifies the company rather than just its industry, or when the trade is larger. It also moves up if the stock did better than the S&amp;P 500 after a purchase, or worse after a sale. The score only sets the order. It does not measure how likely it is that anyone did something improper.</p>
+<p>If several government actions match one trade, we show the one that gives the highest score. Purchases by the same member on the same day are grouped together, and sales are grouped the same way. The group shows its highest-scoring trade, and the other trades appear under that group's details.</p>
+<p>If a filing mentions inherited assets or says another person, such as an independent broker, managed the account, we place that group lower in the list. Current committee membership is shown when relevant, but it does not affect the score.</p>
+<p>Of 20,858 stock and option trades we could check, 751 met the flagging conditions and formed 394 groups. This draft currently displays 22 groups. Our review removes groups whose link does not hold up and labels weaker links. Removing a flag does not remove the underlying trade from the list of all reported trades.</p>
+</section>
+
+<section><h2>What this cannot tell us</h2>
+<ul>
+<li>A flag does not show why a trade happened or what the person knew. Many trades are routine, such as adjusting investments across an account.</li>
+<li>Reports give ranges, and some are copied from scanned paper. Copies can contain errors. One Michael T. McCaul filing has known errors that remain uncorrected; entries from that filing carry a warning. Check the original filing.</li>
+<li>Matching by words can connect unrelated things. For example, Apple's trade matched a health-data security rule through the word "cybersecurity", and a Rumble trade matched an artificial intelligence order that does not name Rumble.</li>
+<li>Most flags are based on an industry term only. The government action may never mention the company.</li>
+<li>A presidential document may be published days after it was signed. We compare trades with the signing date.</li>
+<li>Large companies regularly receive federal contracts. A contract and a trade involving the same company are not, by themselves, connected.</li>
+<li>We do not decide whether a government action was good or bad news for a company. For options, the price comparison uses the underlying stock, which can move differently from the option.</li>
+<li>Only some of the flagged trades have been checked by hand against the original filing. Most have not.</li>
+<li>No flag does not mean a trade was checked and found to have no connection. It may simply fall outside what we collected.</li>
+</ul>
+</section>
+
+<section><h2>What is missing</h2>
+<ul>
+<li>23 small House paper reports are missing, and most Senate paper reports are missing.</li>
+<li>Our collection of Senate committee meetings is incomplete, and most of the added Senate meetings are from 2026.</li>
+<li>Contract searches covered selected companies and contracts worth at least $10 million. Drug approval searches covered selected companies. Some matches may be missing, including contracts listed under a different company name.</li>
+<li>Funds that hold many investments are generally not checked for flags. Some industries have no word list, so trades in those industries can only match by company name or stock symbol.</li>
+<li>Committee lists reflect the assignments recorded when we collected the data, not necessarily those at the time of the trade.</li>
+<li>This is a saved collection, not a live feed. The latest Senate trade in it is from December 1, 2026.</li>
+</ul>
+</section>
+
+<section id="arizona"><h2>Arizona's delegation</h2>
+<p>The Arizona filter includes current Arizona members of the U.S. House and Senate as of December 29, 2026. Below is the number of entries for each current member in this collection. A zero means only that this collection has no entry for that person.</p>
+<table class="ct-delegation"><thead><tr><th scope="col">Member</th><th scope="col">Office</th><th scope="col">Entries</th></tr></thead><tbody><tr><th scope="row">Mark Kelly</th><td>Senate</td><td>0</td></tr><tr><th scope="row">Ruben Gallego</th><td>Senate</td><td>0</td></tr><tr><th scope="row">David Schweikert</th><td>House, District 1</td><td>0</td></tr><tr><th scope="row">Elijah Crane</th><td>House, District 2</td><td>0</td></tr><tr><th scope="row">Yassamin Ansari</th><td>House, District 3</td><td>0</td></tr><tr><th scope="row">Greg Stanton</th><td>House, District 4</td><td>2</td></tr><tr><th scope="row">Andy Biggs</th><td>House, District 5</td><td>0</td></tr><tr><th scope="row">Juan Ciscomani</th><td>House, District 6</td><td>0</td></tr><tr><th scope="row">Adelita S. Grijalva</th><td>House, District 7</td><td>0</td></tr><tr><th scope="row">Abraham J. Hamadeh</th><td>House, District 8</td><td>0</td></tr><tr><th scope="row">Paul A. Gosar</th><td>House, District 9</td><td>0</td></tr></tbody></table>
+<p>Delegation sources:</p>
+<ul>
+<li><a href="https://www.senate.gov/states/AZ/senators.htm">U.S. Senate: Arizona senators</a></li>
+<li><a href="https://www.house.gov/representatives">U.S. House of Representatives: directory of representatives</a></li>
+<li><a href="https://stanton.house.gov/">Representative Greg Stanton</a></li>
+</ul>
+<p><a href="/congressional-trades/?state=AZ&amp;view=all">See Arizona trades</a></p>
+</section>
+
+<section><h2>Corrections</h2><p>If you find an error, write to <a href="mailto:hello@azbotsmith.com">hello@azbotsmith.com</a> and name the entry and, if possible, the original filing.</p></section>
+</article>
+
+</div></main>
+
+
+<footer class="site"><div class="wrap row">
+<p>Desert Sunlight Project is being organized as an Arizona nonprofit corporation. It is not yet recognized as tax-exempt by the IRS.</p>
+<p>Mesa, Arizona · Founded by D.A. Williams</p>
+</div></footer>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><span class="arw" aria-hidden="true">&#8593;</span><span class="lbl">Back to top</span></a>
+<script src="/site.js" defer></script>
+</body>
+</html>
