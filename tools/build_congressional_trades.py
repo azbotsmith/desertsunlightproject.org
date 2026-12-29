@@ -413,6 +413,9 @@ trade_flag = {}
 trade_detail = {}
 flag_output = []
 
+def is_scanned(t):
+    return "paper scan" in t["source"].lower()
+
 def match_trade(t):
     cs = [i for i in lookup[tkey(t)] if i not in used]
     if not cs:
@@ -481,14 +484,14 @@ for r in flags:
     others = []
     for i in indices[1:]:
         t = trades[i]
-        others.append(dict(asset=private_clean(t["asset"]), ticker=t.get("ticker") or "",
+        others.append(dict(scanned=is_scanned(t),asset=private_clean(t["asset"]), ticker=t.get("ticker") or "",
                            amount=t["amount"], owner=owners.get(t["owner"], t["owner"]),
                            url=safe_url(t["filing_url"])))
     i = indices[0]
     t = trades[i]
     fi = len(flag_output)
     flag_output.append(dict(
-        id=r["_id"], rank=int(r["rank"]), member=member_by_name[r["member"]],
+        scanned=is_scanned(t), id=r["_id"], rank=int(r["rank"]), member=member_by_name[r["member"]],
         owner=owners.get(t["owner"], t["owner"]), ticker=t["ticker"] or "",
         asset=private_clean(t["asset"]), type=t["type"], date=t["trade_date"],
         filed=t["filing_date"], amount=t["amount"], url=safe_url(t["filing_url"]),
@@ -558,7 +561,8 @@ for i,t in enumerate(trades):
         trade_flag.get(i,-1),
         enc(note),
         0 if excluded else low_amount(t.get("amount")),
-        1 if "kadoa" in t["source"] else 0
+        1 if "kadoa" in t["source"] else 0,
+        int(is_scanned(t))
     ])
 
 counts = collections.Counter(f["review"] for f in flag_output)

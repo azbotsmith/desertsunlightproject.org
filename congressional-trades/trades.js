@@ -2,6 +2,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const PAGE = 25;
+const SCAN_NOTE = "Read from a scanned paper filing. Check the original before relying on it.";
 let data, trades = [], filtered = [], page = 1;
 const parties = {D:"D", R:"R", I:"I"};
 
@@ -106,6 +107,7 @@ function renderFlag(parent,f,expanded) {
       const li=add(ul,"li",(o.ticker?o.ticker+" — ":"")+o.asset+" · "+amount(o.amount)+" · "+o.owner+" ");
       add(li,"br");
       link(li,filingName(o.url),o.url);
+      if(o.scanned)add(li,"div",SCAN_NOTE,"ct-caution");
     }
   }
   for(const n of f.notes)add(parent,"p",n,"ct-caution");
@@ -134,6 +136,7 @@ function renderRow(r,isFlag) {
   add(tc,"div",amount(r.amount));
   add(tc,"div",(r.type==="Unclear entry"?"Stored date: ":"Traded: ")+date(r.date),"ct-small");
   add(tc,"div","Filed: "+date(r.filed),"ct-small");
+  if(r.scanned)add(tc,"div",SCAN_NOTE,"ct-caution");
 
   const cc=cell(tr,isFlag?"Government action":"Flag");
   if(isFlag)renderFlag(cc,r,false);
@@ -270,7 +273,7 @@ fetch("/congressional-trades/data.json").then(r=>{
   trades=d.trades.map(a=>{
     const s=i=>d.strings[a[i]];
     return {member:a[0],owner:s(1),ticker:s(2),asset:s(3),type:s(4),date:s(5),filed:s(6),
-      amount:s(7),url:s(8),flag:a[9],note:s(10),low:a[11]};
+      amount:s(7),url:s(8),flag:a[9],note:s(10),low:a[11],scanned:a[13]===1};
   });
   trades.forEach(t=>{
     const f=t.flag>=0?d.flags[t.flag]:null;
