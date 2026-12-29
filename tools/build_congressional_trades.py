@@ -606,7 +606,6 @@ def page(name, title, subtitle, path, desc):
     shell=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m.group(1)+url,shell)
     shell=re.sub(r'(<meta property="og:url" content=")[^"]*',lambda m:m.group(1)+url,shell)
     shell=shell.replace('/record-checks/record-checks.css','/congressional-trades/trades.css')
-    shell=shell.replace("</head>",'<meta name="robots" content="noindex, nofollow">\n</head>')
     shell=re.sub(r'\s+aria-current="page"','',shell)
     if '/congressional-trades/' not in shell[shell.index('<nav'):shell.index('</nav>')]:
         shell=shell.replace('<li><a href="/errors-and-questions.html">','<li><a href="/congressional-trades/">Congressional Stock Trades</a></li><li><a href="/errors-and-questions.html">')
