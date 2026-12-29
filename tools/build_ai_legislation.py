@@ -355,7 +355,7 @@ NAV = ('<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/ab
        '<li><a href="/tools.html">Tools</a></li><li><a href="/search.html">Search</a></li><li><a href="/civic-watch.html">Civic Watch</a></li>'
        '<li><a href="/public-dollars.html">Public Dollars</a></li>'
        '<li><a href="/ai-legislation.html" aria-current="page">AI Legislation</a></li>'
-       '<li><a href="/police-records.html">Police Records</a></li><li><a href="/paper-checks/">Paper Checks</a></li>''<li><a href="/errors-and-questions.html">Errors and Questions</a></li>'
+       '<li><a href="/police-records.html">Police Records</a></li><li><a href="/paper-checks/">Paper Checks</a></li>''<li><a href="/congressional-trades/">Congressional Stock Trades</a></li><li><a href="/errors-and-questions.html">Errors and Questions</a></li>'
        '<li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li></ul></nav>')
 
 

@@ -24,7 +24,7 @@ NAV_ITEMS = [
     ("/", "Home"), ("/about.html", "About"), ("/tools.html", "Tools"), ("/search.html", "Search"),
     ("/civic-watch.html", "Civic Watch"), ("/public-dollars.html", "Public Dollars"),
     ("/ai-legislation.html", "AI Legislation"), ("/police-records.html", "Police Records"), ("/paper-checks/", "Paper Checks"),
-    ("/errors-and-questions.html", "Errors and Questions"), ("/support.html", "Support"),
+    ("/congressional-trades/", "Congressional Stock Trades"), ("/errors-and-questions.html", "Errors and Questions"), ("/support.html", "Support"),
     ("/contact.html", "Contact"),
 ]
 VR = "Voluntary relinquishment"

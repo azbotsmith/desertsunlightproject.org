@@ -289,6 +289,8 @@ def projects():
         ("Paper Checks", "/paper-checks/", None),
         ("Record Checks", "/record-checks/", None),
         ("East Mesa Data Centers", "/east-mesa-data-centers/", None),
+        ("Congressional Stock Trades", "/congressional-trades/", None),
+        ("How Congressional Stock Trades Works", "/congressional-trades/how-this-works.html", None),
     ]
     for name, url, desc in sections:
         rel = url.lstrip("/")
