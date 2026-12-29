@@ -38,9 +38,11 @@ trades = copy.deepcopy(original)
 apply_first(trades)
 apply_v5(trades)
 assert len(trades) == len(original)
-flags = readcsv(SRC / "flags_v5.csv")
-individual = load("flags_v5_all.json")["flags"]
-stats = load("screen_stats_v5.json")
+# v5 remains the snapshot assigned to Mimir. v6 reflects Claude's corrections.
+FLAG_VERSION = "v6" if (SRC / "flags_v6.csv").exists() else "v5"
+flags = readcsv(SRC / f"flags_{FLAG_VERSION}.csv")
+individual = load(f"flags_{FLAG_VERSION}_all.json")["flags"]
+stats = load(f"screen_stats_{FLAG_VERSION}.json")
 
 def direction(t):
     t = t or ""
@@ -128,7 +130,7 @@ def get(q, *names):
 legacy = {}
 def legacy_row(version, rank):
     fn = {"v3": "flags_v3.csv", "v4": "flags_v4.csv", "v5": "flags_v5.csv", "3": "flags_v3.csv",
-          "4": "flags_v4.csv", "5": "flags_v5.csv"}.get(version.lower())
+          "4": "flags_v4.csv", "5": "flags_v5.csv", "v6": "flags_v6.csv", "6": "flags_v6.csv"}.get(version.lower())
     if not fn:
         raise SystemExit("QC error: unknown version " + version)
     if fn not in legacy:
@@ -216,7 +218,45 @@ secondary_cuts=set()
 qc_reasons={}
 qc_log=[]
 
+def match_reviewed_id(q,line):
+    # Review rows with an explicit ID refer to the original reviewed group.
+    v=norm(q.get("verdict")) or "pending"
+    if v not in ("keep","cut","weak","pending"):
+        raise SystemExit(f"QC line {line}: unknown verdict {v!r}")
+    fid=q["flag_id"]
+    current=[r for r in flags if r["_id"]==fid]
+    def same(t,e):
+        return (norm(t["member_name"])==norm(q["member"]) and t["trade_date"]==q["trade_date"]
+                and ticker(t.get("ticker"))==ticker(q["ticker"])
+                and event_matches(q["event"],{"e":e}))
+    if current:
+        r=current[0]
+        top=r["_fs"][0]
+        if same(top["t"],top["e"]):
+            if q.get("reason") and v not in ("pending",):
+                qc_reasons.setdefault(fid,[])
+                if q["reason"] not in qc_reasons[fid]:
+                    qc_reasons[fid].append(q["reason"])
+            return [fid]
+        # An amount correction can leave the same flag in place; the original
+        # verdict was cut, so apply nothing to the corrected amount.
+    previous=[r for r in readcsv(SRC/"flags_v5.csv") if stable_id(r)==fid]
+    if v=="cut" and len(previous)==1:
+        old=previous[0]
+        if same(dict(member_name=old["member"],trade_date=old["trade_date"],ticker=old["ticker"]),
+                dict(date=old["event_date"],title=old["event_title"])):
+            # Preserve a cut if the corrected trade is still the main trade.
+            if current and same(dict(member_name=current[0]["member"],trade_date=current[0]["trade_date"],
+                                     ticker=current[0]["ticker"]),
+                                dict(date=current[0]["event_date"],title=current[0]["event_title"])):
+                return [fid]
+            qc_log.append(f"QC line {line}: cut for {fid} refers to a corrected or absent entry; corrected flags remain pending.")
+            return []
+    raise SystemExit(f"QC line {line}: reviewed flag {fid} no longer matches; no review transferred. No output written.")
+
 def match_odin(q,line):
+    if q.get("flag_id"):
+        return match_reviewed_id(q,line)
     v=norm(q.get("verdict"))
     if v not in ("keep","cut","weak","","pending"):
         raise SystemExit(f"QC line {line}: unknown verdict {v!r}")
@@ -362,6 +402,12 @@ kinds = {
 }
 actions = {"Purchase":"purchase", "Sale":"sale", "Sale (Partial)":"partial sale", "Sale (Full)":"full sale"}
 
+# Corrected trades must be reviewed again before appearing inside another flag.
+claude_corrected=set()
+if (SRC/"qc-claude-corrections.csv").exists():
+    before=load("backup-before-claude/trades_combined.json")
+    claude_corrected={i for i,(a,b) in enumerate(zip(before,original)) if a!=b}
+
 used = set()
 trade_flag = {}
 trade_detail = {}
@@ -379,7 +425,8 @@ for r in flags:
     fs = r["_fs"]
     indices = [match_trade(f["t"]) for f in fs]
     retained=[(f,i) for n,(f,i) in enumerate(zip(fs,indices))
-              if n==0 or (r["_id"],ticker(f["t"].get("ticker"))) not in secondary_cuts]
+              if n==0 or ((r["_id"],ticker(f["t"].get("ticker"))) not in secondary_cuts
+                          and i not in claude_corrected)]
     fs=[f for f,i in retained]
     indices=[i for f,i in retained]
     v = qc.get(r["_id"], "pending")
@@ -496,6 +543,8 @@ for i,t in enumerate(trades):
         note = "Checked against the original scanned filing."
     if i in display_corrections:
         note=display_corrections[i]
+    if i in claude_corrected:
+        note="Corrected by a reviewer after checking the scanned filing."
     packed.append([
         member_ids[t.get("bioguide") or t["member_name"]],
         enc(owners.get(t["owner"],t["owner"])),
@@ -585,7 +634,7 @@ if DEST == OUT:
         w=csv.writer(fh)
         w.writerow(["flag_id","rank","version","member","trade_date","ticker","type","filing_url","event_url","verdict"])
         for r in flags:
-            w.writerow([r["_id"],r["rank"],"v5",r["member"],r["trade_date"],r["ticker"],r["type"],r["filing_url"],r["event_url"],""])
+            w.writerow([r["_id"],r["rank"],FLAG_VERSION,r["member"],r["trade_date"],r["ticker"],r["type"],r["filing_url"],r["event_url"],""])
 print(json.dumps(summary,indent=2))
 for item in qc_log:
     print(item)
