@@ -193,7 +193,7 @@ function apply(reset) {
   let sort=$("ct-sort").value;
   if(!isFlag&&sort==="rank"){sort="new";$("ct-sort").value="new";}
   filtered.sort((a,b)=>{
-    if(sort==="rank")return a.rank-b.rank;
+    if(sort==="rank")return ((a.review==="keep"?0:1)-(b.review==="keep"?0:1))||a.rank-b.rank;
     if(sort==="new")return b.date.localeCompare(a.date);
     if(sort==="old")return a.date.localeCompare(b.date);
     if(sort==="member")return data.members[a.member].name.localeCompare(data.members[b.member].name)||b.date.localeCompare(a.date);
