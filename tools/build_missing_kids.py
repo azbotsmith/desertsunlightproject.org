@@ -344,32 +344,59 @@ for r in labor + timeline:
             all_urls.append(u)
 if gao_url not in all_urls:
     all_urls.append(gao_url)
+for r in readcsv("smuggling-cases.csv"):
+    for u in (r["source_url"], r.get("news_url", "")):
+        if u and u not in all_urls and not BANNED.search(u):
+            all_urls.append(u)
 sources_list = "\n".join(f'<li><a href="{e(u)}">{e(u)}</a></li>' for u in all_urls)
 
+smuggling = readcsv("smuggling-cases.csv")
+smuggling_parts = []
+for r in smuggling:
+    sid = "smuggling-" + re.sub(r"[^a-z0-9]+", "-", r["id"].lower()).strip("-")
+    sources = [link(r["source_url"], "Justice Department")]
+    if r.get("news_url"):
+        sources.append(link(r["news_url"], r.get("news_label") or "News report") + ' <span class="mk-badge mk-secondary">Secondary source</span>')
+    charges = "".join("<p>" + e(line) + "</p>" for line in r["charges"].splitlines() if line.strip())
+    smuggling_parts.append(
+        '<article class="mk-case" id="' + sid + '">'
+        '<p class="mk-case-label">' + e(r["category"]) + '</p>'
+        '<h3>' + e(r["title"]) + '</h3>'
+        '<p class="mk-note">' + e(r["location"]) + '. Announced ' + e(r["announced"]) + '.</p>'
+        '<p><strong>' + e(r["classification"]) + '</strong></p>'
+        '<p>' + e(r["summary"]) + '</p>'
+        '<h4>What agents found</h4><p>' + e(r["found"]) + '</p>'
+        '<h4>Charges</h4>' + charges +
+        '<p><strong>Status:</strong> ' + e(r["status"]) + '</p>'
+        '<p><strong>Sources:</strong> ' + " ".join('<span class="sl">' + x + '</span>' for x in sources) + '</p>'
+        '</article>'
+    )
+smuggling_html = "\n".join(smuggling_parts)
+
 NAV_OLD = '<li><a href="/congressional-trades/">Congressional Stock Trades</a></li>'
-NAV_NEW = NAV_OLD + '<li><a href="/missing-kids/" aria-current="page">Missing Migrant Children</a></li>'
+NAV_NEW = NAV_OLD + '<li><a href="/missing-kids/" aria-current="page">Human Trafficking and Smuggling</a></li>'
 
 shell = (SITE / "congressional-trades" / "index.html").read_text()
 head = shell[: shell.index("<main")]
 tail = shell[shell.index("</main>") + len("</main>"):]
 head = head.replace('<li><a href="/congressional-trades/" aria-current="page">Congressional Stock Trades</a></li>',
                     '<li><a href="/congressional-trades/">Congressional Stock Trades</a></li>')
-head = head.replace('<li><a href="/missing-kids/">Missing Migrant Children</a></li>', '')
+head = head.replace('<li><a href="/missing-kids/">Human Trafficking and Smuggling</a></li>', '')
 head = head.replace('<li><a href="/congressional-trades/" aria-current="page">Congressional Stock Trades</a></li>', '<li><a href="/congressional-trades/">Congressional Stock Trades</a></li>')
 if NAV_NEW not in head:
     head = head.replace(NAV_OLD, NAV_NEW, 1)
 if '<li><a href="/support.html">Support</a></li>' not in head:
     head = head.replace('<li><a href="/contact.html">Contact</a></li>', '<li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li>', 1)
-head = re.sub(r"<title>.*?</title>", "<title>Missing Migrant Children: Claims and Records | Desert Sunlight Project</title>", head)
-head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
+head = re.sub(r"<title>.*?</title>", "<title>Human Trafficking and Smuggling: Claims and Records | Desert Sunlight Project</title>", head)
+head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Human trafficking and smuggling claims and records: unaccompanied migrant children, official counts and government policy, plus smuggling cases in Arizona labeled by the actual charges.">', head)
 head = head.replace('<link rel="canonical" href="https://desertsunlightproject.org/congressional-trades/">',
                     '<link rel="canonical" href="https://desertsunlightproject.org/missing-kids/">')
-head = head.replace('content="Buy Low, Legislate High | Desert Sunlight Project"', 'content="Missing Migrant Children: Claims and Records | Desert Sunlight Project"')
-head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
+head = head.replace('content="Buy Low, Legislate High | Desert Sunlight Project"', 'content="Human Trafficking and Smuggling: Claims and Records | Desert Sunlight Project"')
+head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Human trafficking and smuggling claims and records: unaccompanied migrant children, official counts and government policy, plus smuggling cases in Arizona labeled by the actual charges.">', head)
 head = head.replace('<meta property="og:url" content="https://desertsunlightproject.org/congressional-trades/">', '<meta property="og:url" content="https://desertsunlightproject.org/missing-kids/">')
 head = head.replace('<link rel="stylesheet" href="/congressional-trades/trades.css">', '<link rel="stylesheet" href="/missing-kids/missing-kids.css">')
 head = re.sub(r'<div class="page-head">.*?</div></div>\n',
-              '<div class="page-head"><div class="wrap"><h1>Missing Migrant Children: Claims and Records</h1><p>What officials in both the Biden and Trump administrations said about unaccompanied migrant children, set next to the records, with the questions the records leave open.</p></div></div>\n',
+              '<div class="page-head"><div class="wrap"><h1>Human Trafficking and Smuggling: Claims and Records</h1><p>Public claims about unaccompanied migrant children set next to the government records, followed by separate smuggling and trafficking cases in Arizona.</p></div></div>\n',
               head, flags=re.S)
 tail = tail.replace('<script src="/congressional-trades/trades.js" defer></script>\n', "")
 
@@ -384,7 +411,8 @@ legend = """<div class="note mk-legend" id="legend"><h2 id="legend-h" class="mk-
 </div>"""
 
 content = f"""<main id="main"><div class="wrap mk">
-<nav class="mk-jump" aria-label="On this page"><a href="#claims">Claims vs. records</a><a href="#counts">The real counts</a><a href="#enforcement">Enforcement outcomes</a><a href="#labor">Child-labor cases</a><a href="#policy">Policy timeline</a><a href="#gaps">What nobody will tell us</a><a href="#arizona">Arizona</a><a href="#method">Method and sources</a></nav>
+<nav class="mk-jump" aria-label="On this page"><a href="#missing-migrant-children">Missing migrant children</a><a href="#arizona-smuggling">Smuggling and trafficking cases in Arizona</a><a href="#claims">Claims vs. records</a><a href="#counts">The real counts</a><a href="#enforcement">Enforcement outcomes</a><a href="#labor">Child-labor cases</a><a href="#policy">Policy timeline</a><a href="#gaps">What nobody will tell us</a><a href="#arizona">Arizona</a><a href="#method">Method and sources</a></nav>
+<div id="missing-migrant-children" class="mk-part"><h2 class="mk-part-h">Missing migrant children</h2></div>
 <p>This tracker puts public claims about unaccompanied migrant children next to the government records. It holds the Biden administration and the Trump administration to the same standard. It lays out facts and open questions. It does not reach verdicts about anyone.</p>
 {legend}
 
@@ -435,12 +463,18 @@ content = f"""<main id="main"><div class="wrap mk">
 {az_table}
 </section>
 
+<section aria-labelledby="arizona-smuggling" class="mk-part"><h2 id="arizona-smuggling" class="mk-part-h">Smuggling and trafficking cases in Arizona</h2>
+<p>Smuggling and trafficking are different crimes. Smuggling means moving people across the border illegally. Trafficking means forcing or tricking people into labor or sex, or using coercion to do so. Each case below is labeled by the actual charges filed. These cases are separate and are not included in any of the counts about missing migrant children above.</p>
+{smuggling_html}
+</section>
+
 <section aria-labelledby="method"><h2 id="method">7. Method and sources</h2>
 <ul>
 <li>Counts, tallies, policy changes and gaps come from official data and records where possible: the Office of Refugee Resettlement (ORR), the DHS and HHS Inspectors General, the Justice Department, and congressional letters and hearings. Figures are shown as published.</li>
 <li>Each figure links to its source and shows its status. The labels are explained at the top of the page.</li>
 <li>The case-by-case list was built from Justice Department releases and checked against court records and later releases. Where a news report describes an outcome that no official record confirms, the row says so and the person is not counted as convicted.</li>
 <li>The child-labor cases and the 2023 to 2026 claims timeline were checked against their linked sources on December 30, 2026. The criminal outcomes in the Fayette child-labor case come from the Labor Department's Inspector General report.</li>
+<li>The Arizona smuggling and trafficking cases are checked against Justice Department releases. Where a news report gives an additional detail, the case marks that report as a secondary source.</li>
 <li>Records can change, and later releases may update outcomes.</li>
 </ul>
 <h3 id="sources">Sources</h3>

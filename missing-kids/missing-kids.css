@@ -77,3 +77,9 @@
 .mk .mk-combined tr>*:nth-child(5){width:19%}
 .mk .mk-combined tr>*:nth-child(6){width:13%}
 }
+
+.mk .mk-part-h{font-size:1.9rem;line-height:1.2;border-bottom:2px solid var(--ink);padding-bottom:.3rem;overflow-wrap:break-word}
+.mk-case{border:1px solid var(--rule);padding:1rem;margin:1rem 0;background:rgba(255,250,235,.5);overflow-wrap:break-word}
+.mk .mk-case-label{display:inline-block;margin:0;padding:.1rem .55rem;font-weight:700;background:var(--ink);color:var(--paper)}
+.mk .mk-case h3{margin-top:.6rem}
+.mk-case a{display:inline;overflow-wrap:anywhere}
