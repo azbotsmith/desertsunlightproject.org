@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the DRAFT Missing Migrant Children tracker.
+"""Build the Missing Migrant Children tracker.
 
 Sources: missing-kids/data/counts.csv, cases.csv, policy.csv, gaps.md (copied verbatim
 from the research folder) and missing-kids/data/cases-claude.json (Claude's MK-001 case
@@ -361,12 +361,12 @@ if NAV_NEW not in head:
     head = head.replace(NAV_OLD, NAV_NEW, 1)
 if '<li><a href="/support.html">Support</a></li>' not in head:
     head = head.replace('<li><a href="/contact.html">Contact</a></li>', '<li><a href="/support.html">Support</a></li><li><a href="/contact.html">Contact</a></li>', 1)
-head = re.sub(r"<title>.*?</title>", "<title>Missing Migrant Children: Claims and Records (Draft) | Desert Sunlight Project</title>", head)
-head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Draft tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
+head = re.sub(r"<title>.*?</title>", "<title>Missing Migrant Children: Claims and Records | Desert Sunlight Project</title>", head)
+head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
 head = head.replace('<link rel="canonical" href="https://desertsunlightproject.org/congressional-trades/">',
-                    '<meta name="robots" content="noindex,nofollow">\n<link rel="canonical" href="https://desertsunlightproject.org/missing-kids/">')
-head = head.replace('content="Buy Low, Legislate High | Desert Sunlight Project"', 'content="Missing Migrant Children: Claims and Records (Draft) | Desert Sunlight Project"')
-head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Draft tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
+                    '<link rel="canonical" href="https://desertsunlightproject.org/missing-kids/">')
+head = head.replace('content="Buy Low, Legislate High | Desert Sunlight Project"', 'content="Missing Migrant Children: Claims and Records | Desert Sunlight Project"')
+head = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Tracker of unaccompanied migrant children: public claims, official counts, enforcement outcomes, policy changes and the numbers agencies have not published.">', head)
 head = head.replace('<meta property="og:url" content="https://desertsunlightproject.org/congressional-trades/">', '<meta property="og:url" content="https://desertsunlightproject.org/missing-kids/">')
 head = head.replace('<link rel="stylesheet" href="/congressional-trades/trades.css">', '<link rel="stylesheet" href="/missing-kids/missing-kids.css">')
 head = re.sub(r'<div class="page-head">.*?</div></div>\n',
@@ -385,7 +385,6 @@ legend = """<div class="note mk-legend" id="legend"><h2 id="legend-h" class="mk-
 </div>"""
 
 content = f"""<main id="main"><div class="wrap mk">
-<p class="mk-draft"><strong>Draft for review.</strong> This section is not published. It goes live only after review and approval.</p>
 <nav class="mk-jump" aria-label="On this page"><a href="#claims">Claims vs. records</a><a href="#counts">The real counts</a><a href="#enforcement">Enforcement outcomes</a><a href="#labor">Child-labor cases</a><a href="#policy">Policy timeline</a><a href="#gaps">What nobody will tell us</a><a href="#arizona">Arizona</a><a href="#method">Method and sources</a></nav>
 <p>This tracker puts public claims about unaccompanied migrant children next to the government records. It holds the Biden administration and the Trump administration to the same standard. It lays out facts and open questions. It does not reach verdicts about anyone.</p>
 {legend}
@@ -443,7 +442,7 @@ content = f"""<main id="main"><div class="wrap mk">
 <li>Each figure links to its source and shows its status. The labels are explained at the top of the page.</li>
 <li>The case-by-case list was built from Justice Department releases and checked against court records and later releases. Where a news report describes an outcome that no official record confirms, the row says so and the person is not counted as convicted.</li>
 <li>The child-labor cases and the 2023 to 2026 claims timeline were checked against their linked sources on December 30, 2026. The criminal outcomes in the Fayette child-labor case come from the Labor Department's Inspector General report.</li>
-<li>This is a draft. Records can change, and later releases may update outcomes.</li>
+<li>Records can change, and later releases may update outcomes.</li>
 </ul>
 <h3 id="sources">Sources</h3>
 <ol class="mk-sources">
