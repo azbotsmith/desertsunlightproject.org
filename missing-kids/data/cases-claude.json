@@ -1,0 +1,340 @@
+{
+ "checked": "December 29, 2026",
+ "groups": [
+  {
+   "id": "core",
+   "title": "Convicted (core)",
+   "intro": "Cases where the record describes the child as unaccompanied and the conviction involves trafficking, abuse, kidnapping or sponsor fraud. One exception is noted in its row: Julio Ruiz Chuta was convicted of smuggling only and acquitted of forced labor.",
+   "rows": [
+    {
+     "date": "Nov 3, 2022",
+     "defendant": "Julio Ruiz Chuta",
+     "charges": "Smuggling for gain; forced labor; document confiscation",
+     "court": "S.D. Fla.",
+     "status": "Convicted by jury of smuggling only; acquitted of forced labor and the document count; sentenced; conviction affirmed Jan 11, 2024",
+     "sentence": "36 months",
+     "children": "1",
+     "admin": "Biden (verdict, sentence)",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/guatemalan-national-sentenced-smuggling-unaccompanied-child-united-states"
+      ],
+      [
+       "Appeal ruling",
+       "https://www.govinfo.gov/app/details/USCOURTS-ca11-22-13857"
+      ]
+     ],
+     "check": "Appeal ruling confirms the jury convicted on the smuggling count and acquitted on the other counts."
+    },
+    {
+     "date": "Oct 30, 2024 (release)",
+     "defendant": "Bernardino de Jesus Ramirez-Ramirez",
+     "charges": "Kidnapping; illegal transportation of an alien",
+     "court": "D.S.C.",
+     "status": "Pleaded guilty; sentenced",
+     "sentence": "168 months",
+     "children": "1",
+     "admin": "Biden (conduct 2023, sentence)",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-sc/pr/guatemalan-man-guilty-kidnapping-child-he-helped-smuggle-us-sentenced-14-years"
+      ]
+     ],
+     "check": "DOJ release confirms plea and 14-year sentence."
+    },
+    {
+     "date": "June 10, 2026 (federal); 2024 (state)",
+     "defendant": "Juan Tiul Xi",
+     "charges": "Federal: inducing illegal entry for gain, false statement, aggravated identity theft. State: 2 counts sexual battery",
+     "court": "N.D. Ohio; Ohio state court",
+     "status": "Federal: pleaded guilty, sentenced. State: convicted, sentenced",
+     "sentence": "26 months federal, after 8 years state",
+     "children": "1",
+     "admin": "Conduct and state case: Biden. Federal case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/three-illegal-aliens-guatemala-indicted-crimes-related-unaccompanied-alien-children"
+      ]
+     ],
+     "check": "DOJ release confirms both sentences."
+    },
+    {
+     "date": "Feb 18, 2026",
+     "defendant": "Felix Coc Choc",
+     "charges": "False statement; aggravated identity theft (sponsor application)",
+     "court": "M.D. La.",
+     "status": "Pleaded guilty",
+     "sentence": "None found",
+     "children": "1",
+     "admin": "Child entered 2023: Biden. Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-mdla/pr/illegal-alien-pleads-guilty-fraud-charges-related-sponsorship-unaccompanied-alien"
+      ]
+     ],
+     "check": "No later sentencing release or public docket entries found."
+    },
+    {
+     "date": "Sept 15, 2026",
+     "defendant": "Gladys Marina Caal Chen",
+     "charges": "False statement (sponsor application)",
+     "court": "N.D. Ohio",
+     "status": "Pleaded guilty",
+     "sentence": "Was set for Nov 23; no result found",
+     "children": "1",
+     "admin": "Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-ndoh/pr/illegal-alien-guatemala-pleads-guilty-fraudulently-seeking-obtain-custody"
+      ]
+     ],
+     "check": "No sentencing result found in official releases or public docket listings."
+    },
+    {
+     "date": "Sept 30, 2026",
+     "defendant": "Romulo Hernandez Murillo",
+     "charges": "False statement (sponsor application)",
+     "court": "D. Kan.",
+     "status": "Pleaded guilty",
+     "sentence": "Set for Jan 6, 2027",
+     "children": "1 (same child as next row)",
+     "admin": "Case: Trump 2nd; conduct date not stated",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/illegal-alien-honduras-and-kansas-woman-plead-guilty-fraudulently-seeking-obtain-custody"
+      ]
+     ],
+     "check": "Sentencing date is still in the future."
+    },
+    {
+     "date": "Sept 30, 2026",
+     "defendant": "Lisa Marie Lopez Perdomo",
+     "charges": "Conspiracy; false statement",
+     "court": "D. Kan.",
+     "status": "Pleaded guilty",
+     "sentence": "Set for Jan 6, 2027",
+     "children": "Same child",
+     "admin": "Same",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/illegal-alien-honduras-and-kansas-woman-plead-guilty-fraudulently-seeking-obtain-custody"
+      ]
+     ],
+     "check": "Sentencing date is still in the future."
+    },
+    {
+     "date": "Oct 13, 2026",
+     "defendant": "Rosmery Yambiel Castillo Fonseca",
+     "charges": "Conspiracy to induce illegal entry; false statement",
+     "court": "N.D. Ga.",
+     "status": "Pleaded guilty",
+     "sentence": "Set for Jan 26, 2027",
+     "children": "1 (same child as next row)",
+     "admin": "Contact began 2024: Biden. Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/illegal-alien-siblings-honduras-plead-guilty-alien-smuggling-and-fraudulently-sponsoring"
+      ]
+     ],
+     "check": "Sentencing date is still in the future."
+    },
+    {
+     "date": "Dec 9, 2026",
+     "defendant": "Luis Mendoza Fonseca",
+     "charges": "Same two counts",
+     "court": "N.D. Ga.",
+     "status": "Pleaded guilty",
+     "sentence": "Set for Mar 9, 2027",
+     "children": "Same child",
+     "admin": "Same",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/illegal-alien-siblings-honduras-plead-guilty-alien-smuggling-and-fraudulently-sponsoring"
+      ]
+     ],
+     "check": "Sentencing date is still in the future."
+    }
+   ]
+  },
+  {
+   "id": "smuggling",
+   "title": "Convicted (smuggling only)",
+   "intro": "Cases where the record describes unaccompanied children, but the conviction is for smuggling-type charges only.",
+   "rows": [
+    {
+     "date": "June 2020",
+     "defendant": "Pablo Duran Ramirez (Ohio egg farm labor trafficking scheme)",
+     "charges": "Encouraging illegal entry for gain",
+     "court": "N.D. Ohio",
+     "status": "Pleaded guilty Sept 17, 2018; sentenced",
+     "sentence": "37 months, $67,232 fine",
+     "children": "8 minors in the scheme",
+     "admin": "Trump 1st (case); scheme dates to Obama",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-ndoh/pr/labor-trafficker-sentenced-encouraging-illegal-entry-guatemalan-nationals-including"
+      ]
+     ],
+     "check": "DOJ release confirms plea and sentence."
+    },
+    {
+     "date": "Apr 11, 2025",
+     "defendant": "Maria del Carmen Sanchez Potrero",
+     "charges": "Conspiracy to induce, bring in, transport and harbor aliens (DOJ calls it a labor trafficking scheme)",
+     "court": "D. Conn.",
+     "status": "Pleaded guilty Oct 24, 2024; sentenced",
+     "sentence": "51 months, $574,608 restitution",
+     "children": "Multiple minors; at least 2 victims came without a relative or guardian",
+     "admin": "Biden (arrest, plea); Trump 2nd (sentence)",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-ct/pr/mexican-national-sentenced-more-4-years-federal-prison-smuggling-and-labor-trafficking"
+      ]
+     ],
+     "check": "DOJ release confirms plea, sentence and the two unaccompanied minors."
+    },
+    {
+     "date": "July 1, 2026",
+     "defendant": "Manuel Valenzuela",
+     "charges": "Conspiracy to transport; bringing aliens for gain",
+     "court": "W.D. Tex.",
+     "status": "Pleaded guilty; sentenced",
+     "sentence": "5 years",
+     "children": "Not stated; ages 5-13",
+     "admin": "2024 conduct: Biden. Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/mexican-national-sentenced-prison-drugging-and-smuggling-unaccompanied-alien-children-united"
+      ]
+     ],
+     "check": "DOJ release confirms sentence."
+    },
+    {
+     "date": "July 28, 2026",
+     "defendant": "Dianne Guadian",
+     "charges": "Smuggling unaccompanied children (same case)",
+     "court": "W.D. Tex.",
+     "status": "Pleaded guilty",
+     "sentence": "None found",
+     "children": "Same",
+     "admin": "Same",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/texas-woman-pleads-guilty-smuggling-unaccompanied-alien-children-united-states"
+      ]
+     ],
+     "check": "No later sentencing release found."
+    }
+   ]
+  },
+  {
+   "id": "charged",
+   "title": "Charged only",
+   "intro": "These defendants have been charged or indicted. A charge is an accusation, not a conviction, and they are presumed innocent unless convicted.",
+   "rows": [
+    {
+     "date": "May 12, 2025",
+     "defendant": "Luciano Tinuar Quino",
+     "charges": "2 counts false statement (sponsor applications)",
+     "court": "D.N.J.",
+     "status": "Charged by complaint; no later outcome found",
+     "sentence": "None",
+     "children": "2 (one application approved, one not)",
+     "admin": "2022 conduct alleged: Biden. Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/guatemalan-man-who-unlawfully-resided-united-states-charged-fraudulently-sponsoring"
+      ]
+     ],
+     "check": "No later outcome found."
+    },
+    {
+     "date": "June 10, 2026",
+     "defendant": "Maritza Azucena Cahuec Coc",
+     "charges": "Conspiracy to defraud the U.S.; harboring; conspiracy to induce illegal entry; false statements; aggravated identity theft",
+     "court": "N.D. Ohio",
+     "status": "Charged (indicted); no plea or verdict found",
+     "sentence": "None",
+     "children": "Multiple; exact number not in the release",
+     "admin": "2020-2023 conduct alleged: Trump 1st and Biden. Case: Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/three-illegal-aliens-guatemala-indicted-crimes-related-unaccompanied-alien-children"
+      ]
+     ],
+     "check": "Public docket listing shows the case still open; no plea or verdict found."
+    },
+    {
+     "date": "June 10, 2026",
+     "defendant": "Carlos Agustin Cahuec Coc",
+     "charges": "Inducing illegal entry for gain; conspiracy (no sponsor-fraud count)",
+     "court": "N.D. Ohio",
+     "status": "Charged (indicted); no plea or verdict found",
+     "sentence": "None",
+     "children": "Not stated",
+     "admin": "Same",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/three-illegal-aliens-guatemala-indicted-crimes-related-unaccompanied-alien-children"
+      ]
+     ],
+     "check": "Public docket listing shows the case still open; no plea or verdict found."
+    },
+    {
+     "date": "Sept 29, 2026",
+     "defendant": "Susana Guadian and Daniel Guadian",
+     "charges": "Conspiracy to transport; bringing aliens for gain (same case as Manuel Valenzuela)",
+     "court": "W.D. Tex.",
+     "status": "Charged; extradited and arraigned",
+     "sentence": "None",
+     "children": "Same",
+     "admin": "Same",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/opa/pr/mexican-couple-extradited-mexico-smuggling-unaccompanied-alien-children-united-states"
+      ]
+     ],
+     "check": "DOJ release describes arraignment after extradition; no plea or verdict found. Two defendants."
+    },
+    {
+     "date": "Feb 3, 2026",
+     "defendant": "Douglas Price",
+     "charges": "Conspiracy to bring in aliens; encouraging entry",
+     "court": "S.D. Tex.",
+     "status": "Charged in the only official record found",
+     "sentence": "Not confirmed",
+     "children": "1",
+     "admin": "Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-sdtx/pr/alaskan-man-indicted-financial-sponsor-unaccompanied-minor-texas-alien-smuggling"
+      ],
+      [
+       "KRGV report",
+       "https://www.krgv.com/news/registered-sex-offender-from-alaska-sentenced-to-probation-after-paying-to-smuggle-honduran-family/"
+      ]
+     ],
+     "check": "News reports (Border Report, and KRGV on Sept 24, 2026) say he pleaded guilty and was sentenced to three years of probation. No official release or public docket entry confirming that was found, so he stays in Charged only and is not counted as convicted."
+    }
+   ]
+  }
+ ]
+}
