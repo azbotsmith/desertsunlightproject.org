@@ -610,7 +610,7 @@ def page(name, title, subtitle, path, desc):
     if '/congressional-trades/' not in shell[shell.index('<nav'):shell.index('</nav>')]:
         shell=shell.replace('<li><a href="/errors-and-questions.html">','<li><a href="/congressional-trades/">Congressional Stock Trades</a></li><li><a href="/errors-and-questions.html">')
     if '/missing-kids/' not in shell[shell.index('<nav'):shell.index('</nav>')]:
-        shell=shell.replace('<li><a href="/errors-and-questions.html">','<li><a href="/missing-kids/">Missing Migrant Children</a></li><li><a href="/errors-and-questions.html">')
+        shell=shell.replace('<li><a href="/errors-and-questions.html">','<li><a href="/missing-kids/">Human Trafficking and Smuggling</a></li><li><a href="/errors-and-questions.html">')
     shell=shell.replace('href="/congressional-trades/">Congressional Stock Trades','href="/congressional-trades/" aria-current="page">Congressional Stock Trades')
     content=f'<div class="page-head"><div class="wrap"><h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p></div></div>\n<main id="main"><div class="wrap ct">\n{body}\n</div></main>\n\n'
     shell=shell.replace("<!--CONTENT-->",content)
