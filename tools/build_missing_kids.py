@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the Missing Migrant Children tracker.
 
-Sources: missing-kids/data/counts.csv, cases.csv, policy.csv, gaps.md (copied verbatim
-from the research folder) and missing-kids/data/cases-claude.json (Claude's MK-001 case
+Sources: missing-kids/data/counts.csv, cases.csv, policy.csv (copied verbatim
+from the research folder), missing-kids/data/gaps.csv (public table only) and
+missing-kids/data/cases-claude.json (Claude's MK-001 case
 table, after a docket check). Child-labor cases and the claims timeline come from
 missing-kids/data/child-labor-cases.csv and claims-timeline.csv (Mimir's MK-002, checked).
 
@@ -310,13 +311,11 @@ combined_table = table("Policy changes and official claims in date order",
     ["Date", "Administration in office", "Type", "What happened", "Status", "Source"], [c[1] for c in combined], "mk-combined")
 
 # ---------- 6. gaps ----------
-gaps_md = (DATA / "gaps.md").read_text()
-gap_lines = [l for l in gaps_md.splitlines() if re.match(r"^\| \d+ \|", l)]
+# Public table only. Do not copy the private research notes into the site.
 gap_rows = []
-for l in gap_lines:
-    cells = [c.strip() for c in l.strip().strip("|").split("|")]
-    gap_rows.append([td("#", e(cells[0])), td("Missing number", e(cells[1]), th=True),
-                     td("Who holds it", e(cells[2])), td("Why it matters", e(cells[3]))])
+for r in readcsv("gaps.csv"):
+    gap_rows.append([td("#", e(r["number"])), td("Missing number", e(r["missing_number"]), th=True),
+                     td("Who holds it", e(r["who_holds_it"])), td("Why it matters", e(r["why_it_matters"]))])
 gaps_table = table("Numbers the public cannot get, and which agency holds them",
                    ["#", "Missing number", "Who holds it", "Why it matters"], gap_rows)
 
