@@ -3,8 +3,8 @@
 
 Sources: missing-kids/data/counts.csv, cases.csv, policy.csv, gaps.md (copied verbatim
 from the research folder) and missing-kids/data/cases-claude.json (Claude's MK-001 case
-table, after a docket check). If missing-kids/data/mimir-mk002.json exists, Mimir's
-MK-002 tables are rendered; otherwise a "coming soon" placeholder is shown.
+table, after a docket check). Child-labor cases and the claims timeline come from
+missing-kids/data/child-labor-cases.csv and claims-timeline.csv (Mimir's MK-002, checked).
 
 Run:   python3 tools/build_missing_kids.py
 Check: python3 tools/build_missing_kids.py --check
@@ -31,8 +31,6 @@ counts = readcsv("counts.csv")
 cases = readcsv("cases.csv")
 policy = readcsv("policy.csv")
 claude = json.loads((DATA / "cases-claude.json").read_text())
-mimir_path = DATA / "mimir-mk002.json"
-mimir = json.loads(mimir_path.read_text()) if mimir_path.exists() else None
 
 def e(s):
     return html.escape(str(s or ""), quote=True)
@@ -193,11 +191,85 @@ def case_group(g):
 
 case_groups = "\n".join(case_group(g) for g in claude["groups"])
 
-if mimir:
-    mimir_html = "<p>Mimir's MK-002 results are included below.</p>"
-else:
-    mimir_html = ('<div class="mk-soon" role="note"><p><strong>Coming soon: Labor Department and state child-labor cases, and the full claims timeline.</strong> '
-                  'This part is assigned separately and had not been posted when this draft was built. It will be added and checked the same way before review is finished.</p></div>')
+
+labor = readcsv("child-labor-cases.csv")
+timeline = readcsv("claims-timeline.csv")
+
+def status_badges(value):
+    parts = [x.strip() for x in value.split("; ")]
+    return " ".join(badge(x) for x in parts)
+
+def links_cell(r):
+    parts = []
+    for i, (label, url) in enumerate(json.loads(r["links"])):
+        part = link(url, label)
+        if r["source_type"] == "Secondary" and i == 0:
+            part += ' <span class="mk-badge mk-secondary">Secondary source</span>'
+        if part:
+            parts.append('<span class="sl">' + part + "</span>")
+    return " ".join(parts)
+
+def anchor(r):
+    return "claim-" + r["id"][1:]
+
+def labor_table(rows, caption):
+    out = []
+    for r in rows:
+        result = e(r["outcome"])
+        if r["id"] == "A02":
+            result += '<div class="mk-note">' + e(r["criminal_record"]) + "</div>"
+        out.append([
+            td("Company", e(r["company"]) + '<div class="mk-note">' + e(r["date"]) + "</div>", th=True),
+            td("Location", e(r["location"])),
+            td("Children", e(r["children"])),
+            td("What the record shows", result),
+            td("Were the children migrants?", e(r["migration_status"])),
+            td("Source", links_cell(r))])
+    return table(caption, ["Company", "Location", "Children", "What the record shows", "Were the children migrants?", "Source"], out, "mk-labor")
+
+labor_known = [r for r in labor if not r["migration_status"].startswith("Unconfirmed")]
+labor_unknown = [r for r in labor if r["migration_status"].startswith("Unconfirmed")]
+gao_url = "https://files.gao.gov/reports/GAO-26-107722/index.html"
+mimir_html = (
+    f'<p>This selected list has {len(labor)} civil cases brought by the federal Labor Department or by states. '
+    'A civil case is not a criminal conviction. These cases are kept separate from the individual defendants listed above, '
+    'and nobody named here is added to those totals.</p>'
+    '<p>Do not add the numbers of children together. Some children worked for more than one contractor. '
+    'None of these records says how many of the children were unaccompanied minors released by the Office of Refugee Resettlement.</p>'
+    f'<h4>Cases where a record says migrant or undocumented children were involved ({len(labor_known)})</h4>'
+    + labor_table(labor_known, "Child-labor cases involving migrant or undocumented children")
+    + f'<h4>Cases where the children\'s immigration status is unconfirmed ({len(labor_unknown)})</h4>'
+    + labor_table(labor_unknown, "Child-labor cases: children's immigration status unconfirmed")
+    + f'<p>The <a href="{gao_url}">Government Accountability Office report of September 2026</a> describes limits in federal child-labor data and in checking young workers.</p>'
+)
+
+def timeline_table(rows, caption):
+    out = []
+    for r in rows:
+        out.append([
+            '<th scope="row" data-label="Date" id="' + anchor(r) + '">' + e(r["date"]) + "</th>",
+            td("Who said it", e(r["who"])),
+            td("Claim or finding", e(r["claim"])),
+            td("Status", status_badges(r["status"])),
+            td("What the records show", e(r["records"])),
+            td("Source", links_cell(r))])
+    return table(caption, ["Date", "Who said it", "Claim or finding", "Status", "What the records show", "Source"], out, "mk-timeline")
+
+tl_biden = [r for r in timeline if r["administration"].startswith("Biden")]
+tl_trump = [r for r in timeline if r["administration"].startswith("Trump")]
+timeline_html = (
+    '<h3 id="claims-timeline">Timeline of official claims, 2023 to 2026</h3>'
+    f'<p>This selected timeline lists {len(timeline)} statements and government reports during the Biden and Trump administrations, including statements by members of Congress. '
+    'The same test is used throughout: does the record show that the children were actually missing, found safe, or rescued?</p>'
+    '<p>Do not subtract one official number from another. Officials gave different starting numbers, such as 300,000, 450,000 and 476,000, and did not show that they were counting the same children. '
+    'HHS is the U.S. Department of Health and Human Services. DHS is the U.S. Department of Homeland Security. ICE is Immigration and Customs Enforcement.</p>'
+    '<h4>During the Biden administration</h4>'
+    + timeline_table(tl_biden, f"Official claims during the Biden administration ({len(tl_biden)})")
+    + '<h4>During the Trump administration</h4>'
+    + timeline_table(tl_trump, f"Official claims during the Trump administration ({len(tl_trump)})")
+    + '<p>When the government has not released a breakdown, that alone does not prove an official deliberately gave false information, and it does not prove every child was safe. '
+    'There is still no public count showing how many different children were reached in person, how many were reached only through a sponsor, how many were removed from danger, and how many remain unlocated.</p>'
+)
 
 # ---------- 5. policy ----------
 pol_rows = []
@@ -211,6 +283,31 @@ for r in policy:
         td("Source", source_cell(r["source_url"], r["effect"]))])
 policy_table = table("Policy changes under the Biden and Trump administrations",
                      ["Date", "Administration", "Change", "Effect", "Status", "Source"], pol_rows)
+
+
+combined = []
+for r in policy:
+    d = r["date"]
+    m = re.match(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", d)
+    key = f'{m.group(1)}-{m.group(2)}-{m.group(3) or "01"}' if m.group(2) else f'{m.group(1)}-04-01'
+    combined.append((key, [
+        td("Date", e(d), th=True),
+        td("Administration in office", e(r["administration"])),
+        td("Type", "Policy or oversight event"),
+        td("What happened", '<strong>' + e(r["change"]) + '</strong><div class="mk-note">' + e(r["effect"]) + '</div>'),
+        td("Status", badge(r["status"])),
+        td("Source", source_cell(r["source_url"], r["effect"]))]))
+for r in timeline:
+    combined.append((r["sort_date"], [
+        td("Date", '<a href="#' + anchor(r) + '">' + e(r["date"]) + '</a>', th=True),
+        td("Administration in office", e(r["administration"].replace(" administration period", ""))),
+        td("Type", "Official claim or report"),
+        td("What happened", '<strong>' + e(r["who"]) + '</strong><div>' + e(r["claim"]) + '</div>'),
+        td("Status", status_badges(r["status"])),
+        td("Source", links_cell(r))]))
+combined.sort(key=lambda x: x[0])
+combined_table = table("Policy changes and official claims in date order",
+    ["Date", "Administration in office", "Type", "What happened", "Status", "Source"], [c[1] for c in combined], "mk-combined")
 
 # ---------- 6. gaps ----------
 gaps_md = (DATA / "gaps.md").read_text()
@@ -242,6 +339,12 @@ for g in claude["groups"]:
         for _, u in r["links"]:
             if u not in all_urls:
                 all_urls.append(u)
+for r in labor + timeline:
+    for _, u in json.loads(r["links"]):
+        if u not in all_urls and not BANNED.search(u):
+            all_urls.append(u)
+if gao_url not in all_urls:
+    all_urls.append(gao_url)
 sources_list = "\n".join(f'<li><a href="{e(u)}">{e(u)}</a></li>' for u in all_urls)
 
 NAV_OLD = '<li><a href="/congressional-trades/">Congressional Stock Trades</a></li>'
@@ -276,20 +379,22 @@ legend = """<div class="note mk-legend" id="legend"><h2 id="legend-h" class="mk-
 <li><span class="mk-badge mk-confirmed">Confirmed</span> An official government record states this figure or action.</li>
 <li><span class="mk-badge mk-claimed">Claimed</span> An official said it, but the data behind it has not been released.</li>
 <li><span class="mk-badge mk-disputed">Disputed</span> The figure is contested, or it counts something different from what the claim says.</li>
-<li><span class="mk-badge mk-secondary">Secondary source</span> The link is a news report describing what an official said, not the official record itself.</li>
+<li><span class="mk-badge mk-secondary">Secondary source</span> The link is a news report or a transcript published outside the government, not the official record itself.</li>
 </ul>
 <p>Some rows carry a longer status, such as "Confirmed (report exists); findings Disputed". That means the document exists, but what it concludes is disputed.</p>
 </div>"""
 
 content = f"""<main id="main"><div class="wrap mk">
 <p class="mk-draft"><strong>Draft for review.</strong> This section is not published. It goes live only after review and approval.</p>
-<nav class="mk-jump" aria-label="On this page"><a href="#claims">Claims vs. records</a><a href="#counts">The real counts</a><a href="#enforcement">Enforcement outcomes</a><a href="#policy">Policy timeline</a><a href="#gaps">What nobody will tell us</a><a href="#arizona">Arizona</a><a href="#method">Method and sources</a></nav>
+<nav class="mk-jump" aria-label="On this page"><a href="#claims">Claims vs. records</a><a href="#counts">The real counts</a><a href="#enforcement">Enforcement outcomes</a><a href="#labor">Child-labor cases</a><a href="#policy">Policy timeline</a><a href="#gaps">What nobody will tell us</a><a href="#arizona">Arizona</a><a href="#method">Method and sources</a></nav>
 <p>This tracker puts public claims about unaccompanied migrant children next to the government records. It holds the Biden administration and the Trump administration to the same standard. It lays out facts and open questions. It does not reach verdicts about anyone.</p>
 {legend}
 
 <section aria-labelledby="claims"><h2 id="claims">1. Claims vs. records</h2>
 <p>Officials have described large numbers of children as missing, found, rescued or recovered. The table shows each claim, who made it, and what the records show about what the number counts.</p>
 {claims_html}
+<p>The detailed timeline below adds official records for these figures: <a href="#claim-10">300,000</a>, <a href="#claim-21">450,000</a>, <a href="#claim-13">476,000 and 22,000</a>, <a href="#claim-16">62,000</a>, <a href="#claim-18">129,143</a> and <a href="#claim-23">146,000</a>. DHS wrote to Congress that 145,967 children had been "accounted for," which does not mean 146,000 were rescued from danger.</p>
+{timeline_html}
 </section>
 
 <section aria-labelledby="counts"><h2 id="counts">2. The real counts</h2>
@@ -313,12 +418,13 @@ content = f"""<main id="main"><div class="wrap mk">
 <h3 id="case-list">Case-by-case list</h3>
 <p>This is a targeted search of public releases and court records, not a full sweep of every court, so treat each count as a minimum. State cases are the biggest gap. Each row was checked against the Justice Department release or court record linked in it on {e(claude["checked"])}.</p>
 {case_groups}
-<h3 id="labor">Child-labor cases and claims timeline</h3>
+<h3 id="labor">Child-labor cases</h3>
 {mimir_html}
 </section>
 
 <section aria-labelledby="policy"><h2 id="policy">4. Policy timeline, both administrations</h2>
-{policy_table}
+<p>This timeline puts policy changes and official claims in date order. For each claim, select the date to see what the records show. The administration listed is the one in office at the time.</p>
+{combined_table}
 </section>
 
 <section aria-labelledby="gaps"><h2 id="gaps">5. What nobody will tell us</h2>
@@ -336,6 +442,7 @@ content = f"""<main id="main"><div class="wrap mk">
 <li>Counts, tallies, policy changes and gaps come from official data and records where possible: the Office of Refugee Resettlement (ORR), the DHS and HHS Inspectors General, the Justice Department, and congressional letters and hearings. Figures are shown as published.</li>
 <li>Each figure links to its source and shows its status. The labels are explained at the top of the page.</li>
 <li>The case-by-case list was built from Justice Department releases and checked against court records and later releases. Where a news report describes an outcome that no official record confirms, the row says so and the person is not counted as convicted.</li>
+<li>The child-labor cases and the 2023 to 2026 claims timeline were checked against their linked sources on December 30, 2026. The criminal outcomes in the Fayette child-labor case come from the Labor Department's Inspector General report.</li>
 <li>This is a draft. Records can change, and later releases may update outcomes.</li>
 </ul>
 <h3 id="sources">Sources</h3>
