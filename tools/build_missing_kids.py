@@ -345,9 +345,13 @@ for r in labor + timeline:
 if gao_url not in all_urls:
     all_urls.append(gao_url)
 for r in readcsv("smuggling-cases.csv"):
-    for u in (r["source_url"], r.get("news_url", "")):
+    for u in (r["source_url"], r.get("news_url", ""), r.get("docket_url", "")):
         if u and u not in all_urls and not BANNED.search(u):
             all_urls.append(u)
+    if r.get("related_dockets"):
+        for _, u in json.loads(r["related_dockets"]):
+            if u and u not in all_urls and not BANNED.search(u):
+                all_urls.append(u)
 sources_list = "\n".join(f'<li><a href="{e(u)}">{e(u)}</a></li>' for u in all_urls)
 
 smuggling = readcsv("smuggling-cases.csv")
@@ -355,8 +359,15 @@ smuggling_parts = []
 for r in smuggling:
     sid = "smuggling-" + re.sub(r"[^a-z0-9]+", "-", r["id"].lower()).strip("-")
     sources = [link(r["source_url"], "Justice Department")]
+    if r.get("docket_url"):
+        sources.append(link(r["docket_url"], r.get("docket_label") or "Court docket"))
+    if r.get("related_dockets"):
+        for label, url in json.loads(r["related_dockets"]):
+            sources.append(link(url, label))
     if r.get("news_url"):
         sources.append(link(r["news_url"], r.get("news_label") or "News report") + ' <span class="mk-badge mk-secondary">Secondary source</span>')
+    if r.get("docket_note"):
+        sources.append(e(r["docket_note"]))
     charges = "".join("<p>" + e(line) + "</p>" for line in r["charges"].splitlines() if line.strip())
     smuggling_parts.append(
         '<article class="mk-case" id="' + sid + '">'
@@ -443,6 +454,7 @@ content = f"""<main id="main"><div class="wrap mk">
 {agg_table}
 <h3 id="case-list">Case-by-case list</h3>
 <p>This is a targeted search of public releases and court records, not a full sweep of every court, so treat each count as a minimum. State cases are the biggest gap. Each row was checked against the Justice Department release or court record linked in it on {e(claude["checked"])}.</p>
+<p>Across the three lists below there are 14 convictions: 9 sentenced, and 5 who pleaded guilty with no sentence found. Five defendants are charged only. Douglas Price, Gladys Marina Caal Chen and Dianne Guadian are updated from court minute entries that were relayed for this page. Those three dockets were not rechecked here.</p>
 {case_groups}
 <h3 id="labor">Child-labor cases</h3>
 {mimir_html}
@@ -474,7 +486,7 @@ content = f"""<main id="main"><div class="wrap mk">
 <li>Each figure links to its source and shows its status. The labels are explained at the top of the page.</li>
 <li>The case-by-case list was built from Justice Department releases and checked against court records and later releases. Where a news report describes an outcome that no official record confirms, the row says so and the person is not counted as convicted.</li>
 <li>The child-labor cases and the 2023 to 2026 claims timeline were checked against their linked sources on December 30, 2026. The criminal outcomes in the Fayette child-labor case come from the Labor Department's Inspector General report.</li>
-<li>The Arizona smuggling and trafficking cases are checked against Justice Department releases. Where a news report gives an additional detail, the case marks that report as a secondary source.</li>
+<li>The Arizona smuggling and trafficking cases are checked against Justice Department releases. Where a court docket was found, the case links to it. Where the docket could not be retrieved, the case says the docket link is pending. Where a news report gives an additional detail, the case marks that report as a secondary source.</li>
 <li>Records can change, and later releases may update outcomes.</li>
 </ul>
 <h3 id="sources">Sources</h3>

@@ -1,5 +1,5 @@
 {
- "checked": "December 29, 2026",
+ "checked": "December 30, 2026",
  "groups": [
   {
    "id": "core",
@@ -66,7 +66,7 @@
      "defendant": "Felix Coc Choc",
      "charges": "False statement; aggravated identity theft (sponsor application)",
      "court": "M.D. La.",
-     "status": "Pleaded guilty",
+     "status": "Pleaded guilty; no sentence found",
      "sentence": "None found",
      "children": "1",
      "admin": "Child entered 2023: Biden. Case: Trump 2nd",
@@ -74,34 +74,42 @@
       [
        "DOJ",
        "https://www.justice.gov/usao-mdla/pr/illegal-alien-pleads-guilty-fraud-charges-related-sponsorship-unaccompanied-alien"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/71370668/united-states-v-coc-choc/"
       ]
      ],
-     "check": "No later sentencing release or public docket entries found."
+     "check": "Pleaded guilty Feb. 18, 2026. No sentence found."
     },
     {
      "date": "Sept 15, 2026",
      "defendant": "Gladys Marina Caal Chen",
      "charges": "False statement (sponsor application)",
      "court": "N.D. Ohio",
-     "status": "Pleaded guilty",
-     "sentence": "Was set for Nov 23; no result found",
+     "status": "Pleaded guilty; judgment entered; terms not public",
+     "sentence": "Judgment entered Nov. 24, 2026; terms not public",
      "children": "1",
      "admin": "Case: Trump 2nd",
      "links": [
       [
        "DOJ",
        "https://www.justice.gov/usao-ndoh/pr/illegal-alien-guatemala-pleads-guilty-fraudulently-seeking-obtain-custody"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/73470297/united-states-v-caal-chen/"
       ]
      ],
-     "check": "No sentencing result found in official releases or public docket listings."
+     "check": "Per court minute entry, relayed: judgment entered Nov. 24, 2026; terms not public. The docket was not rechecked here because CourtListener was rate-limited."
     },
     {
      "date": "Sept 30, 2026",
      "defendant": "Romulo Hernandez Murillo",
      "charges": "False statement (sponsor application)",
      "court": "D. Kan.",
-     "status": "Pleaded guilty",
-     "sentence": "Set for Jan 6, 2027",
+     "status": "Pleaded guilty; awaiting sentencing",
+     "sentence": "Set for Jan. 6, 2027",
      "children": "1 (same child as next row)",
      "admin": "Case: Trump 2nd; conduct date not stated",
      "links": [
@@ -110,15 +118,15 @@
        "https://www.justice.gov/opa/pr/illegal-alien-honduras-and-kansas-woman-plead-guilty-fraudulently-seeking-obtain-custody"
       ]
      ],
-     "check": "Sentencing date is still in the future."
+     "check": "Sentencing is set for Jan. 6, 2027."
     },
     {
      "date": "Sept 30, 2026",
      "defendant": "Lisa Marie Lopez Perdomo",
      "charges": "Conspiracy; false statement",
      "court": "D. Kan.",
-     "status": "Pleaded guilty",
-     "sentence": "Set for Jan 6, 2027",
+     "status": "Pleaded guilty; awaiting sentencing",
+     "sentence": "Set for Jan. 6, 2027",
      "children": "Same child",
      "admin": "Same",
      "links": [
@@ -127,41 +135,49 @@
        "https://www.justice.gov/opa/pr/illegal-alien-honduras-and-kansas-woman-plead-guilty-fraudulently-seeking-obtain-custody"
       ]
      ],
-     "check": "Sentencing date is still in the future."
+     "check": "Sentencing is set for Jan. 6, 2027."
     },
     {
      "date": "Oct 13, 2026",
      "defendant": "Rosmery Yambiel Castillo Fonseca",
      "charges": "Conspiracy to induce illegal entry; false statement",
      "court": "N.D. Ga.",
-     "status": "Pleaded guilty",
-     "sentence": "Set for Jan 26, 2027",
+     "status": "Pleaded guilty; awaiting sentencing",
+     "sentence": "Set for Jan. 26, 2027",
      "children": "1 (same child as next row)",
      "admin": "Contact began 2024: Biden. Case: Trump 2nd",
      "links": [
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/illegal-alien-siblings-honduras-plead-guilty-alien-smuggling-and-fraudulently-sponsoring"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/74922866/united-states-v-mendoza-fonseca/"
       ]
      ],
-     "check": "Sentencing date is still in the future."
+     "check": "Sentencing is set for Jan. 26, 2027."
     },
     {
      "date": "Dec 9, 2026",
      "defendant": "Luis Mendoza Fonseca",
      "charges": "Same two counts",
      "court": "N.D. Ga.",
-     "status": "Pleaded guilty",
-     "sentence": "Set for Mar 9, 2027",
+     "status": "Pleaded guilty; awaiting sentencing",
+     "sentence": "Set for Mar. 9, 2027",
      "children": "Same child",
      "admin": "Same",
      "links": [
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/illegal-alien-siblings-honduras-plead-guilty-alien-smuggling-and-fraudulently-sponsoring"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/74922866/united-states-v-mendoza-fonseca/"
       ]
      ],
-     "check": "Sentencing date is still in the future."
+     "check": "Sentencing is set for Mar. 9, 2027."
     }
    ]
   },
@@ -226,17 +242,42 @@
      "defendant": "Dianne Guadian",
      "charges": "Smuggling unaccompanied children (same case)",
      "court": "W.D. Tex.",
-     "status": "Pleaded guilty",
-     "sentence": "None found",
+     "status": "Pleaded guilty; sentenced; judgment entered; terms not public",
+     "sentence": "Sentenced Nov. 16, 2026; judgment entered; terms not public",
      "children": "Same",
      "admin": "Same",
      "links": [
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/texas-woman-pleads-guilty-smuggling-unaccompanied-alien-children-united-states"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/71311102/united-states-v-guadian/"
       ]
      ],
-     "check": "No later sentencing release found."
+     "check": "Per court minute entry, relayed: sentenced Nov. 16, 2026; judgment entered; terms not public. The docket was not rechecked here because CourtListener was rate-limited."
+    },
+    {
+     "date": "Sept. 22, 2026",
+     "defendant": "Douglas Price",
+     "charges": "Conspiracy to bring in aliens; encouraging entry",
+     "court": "S.D. Tex.",
+     "status": "Pleaded guilty to Count 1 on May 7, 2026; sentenced; Count 2 dismissed",
+     "sentence": "3 years' probation and a $100 assessment; fine waived",
+     "children": "1",
+     "admin": "Trump 2nd",
+     "links": [
+      [
+       "DOJ",
+       "https://www.justice.gov/usao-sdtx/pr/alaskan-man-indicted-financial-sponsor-unaccompanied-minor-texas-alien-smuggling"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/72231488/united-states-v-price/"
+      ]
+     ],
+     "check": "Per court minute entry, relayed: pleaded guilty to Count 1 on May 7, 2026, and was sentenced on Sept. 22, 2026, to 3 years' probation and a $100 assessment, with the fine waived. Count 2 was dismissed. Case No. 7:26-cr-00464. The docket was not rechecked here because CourtListener was rate-limited."
     }
    ]
   },
@@ -250,7 +291,7 @@
      "defendant": "Luciano Tinuar Quino",
      "charges": "2 counts false statement (sponsor applications)",
      "court": "D.N.J.",
-     "status": "Charged by complaint; no later outcome found",
+     "status": "Charged; still pending",
      "sentence": "None",
      "children": "2 (one application approved, one not)",
      "admin": "2022 conduct alleged: Biden. Case: Trump 2nd",
@@ -258,16 +299,20 @@
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/guatemalan-man-who-unlawfully-resided-united-states-charged-fraudulently-sponsoring"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/70260624/united-states-v-tinuar-quino/"
       ]
      ],
-     "check": "No later outcome found."
+     "check": "Still charged only. No later outcome found. Presumed innocent."
     },
     {
      "date": "June 10, 2026",
      "defendant": "Maritza Azucena Cahuec Coc",
      "charges": "Conspiracy to defraud the U.S.; harboring; conspiracy to induce illegal entry; false statements; aggravated identity theft",
      "court": "N.D. Ohio",
-     "status": "Charged (indicted); no plea or verdict found",
+     "status": "Charged (indicted); still pending",
      "sentence": "None",
      "children": "Multiple; exact number not in the release",
      "admin": "2020-2023 conduct alleged: Trump 1st and Biden. Case: Trump 2nd",
@@ -275,16 +320,20 @@
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/three-illegal-aliens-guatemala-indicted-crimes-related-unaccompanied-alien-children"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/73503689/united-states-v-cahuec-coc/"
       ]
      ],
-     "check": "Public docket listing shows the case still open; no plea or verdict found."
+     "check": "Still charged only. No guilty plea or verdict found. Presumed innocent."
     },
     {
      "date": "June 10, 2026",
      "defendant": "Carlos Agustin Cahuec Coc",
      "charges": "Inducing illegal entry for gain; conspiracy (no sponsor-fraud count)",
      "court": "N.D. Ohio",
-     "status": "Charged (indicted); no plea or verdict found",
+     "status": "Charged (indicted); still pending",
      "sentence": "None",
      "children": "Not stated",
      "admin": "Same",
@@ -292,16 +341,20 @@
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/three-illegal-aliens-guatemala-indicted-crimes-related-unaccompanied-alien-children"
+      ],
+      [
+       "Docket",
+       "https://www.courtlistener.com/docket/73470358/united-states-v-cahuec-coc/"
       ]
      ],
-     "check": "Public docket listing shows the case still open; no plea or verdict found."
+     "check": "Still charged only. No guilty plea or verdict found. Presumed innocent."
     },
     {
      "date": "Sept 29, 2026",
      "defendant": "Susana Guadian and Daniel Guadian",
      "charges": "Conspiracy to transport; bringing aliens for gain (same case as Manuel Valenzuela)",
      "court": "W.D. Tex.",
-     "status": "Charged; extradited and arraigned",
+     "status": "Charged; still pending",
      "sentence": "None",
      "children": "Same",
      "admin": "Same",
@@ -309,30 +362,17 @@
       [
        "DOJ",
        "https://www.justice.gov/opa/pr/mexican-couple-extradited-mexico-smuggling-unaccompanied-alien-children-united-states"
-      ]
-     ],
-     "check": "DOJ release describes arraignment after extradition; no plea or verdict found. Two defendants."
-    },
-    {
-     "date": "Feb 3, 2026",
-     "defendant": "Douglas Price",
-     "charges": "Conspiracy to bring in aliens; encouraging entry",
-     "court": "S.D. Tex.",
-     "status": "Charged in the only official record found",
-     "sentence": "Not confirmed",
-     "children": "1",
-     "admin": "Trump 2nd",
-     "links": [
-      [
-       "DOJ",
-       "https://www.justice.gov/usao-sdtx/pr/alaskan-man-indicted-financial-sponsor-unaccompanied-minor-texas-alien-smuggling"
       ],
       [
-       "KRGV report",
-       "https://www.krgv.com/news/registered-sex-offender-from-alaska-sentenced-to-probation-after-paying-to-smuggle-honduran-family/"
+       "Docket, Susana Guadian",
+       "https://www.courtlistener.com/docket/71455542/united-states-v-guadian/"
+      ],
+      [
+       "Docket, Daniel Guadian",
+       "https://www.courtlistener.com/docket/71455540/united-states-v-guadian/"
       ]
      ],
-     "check": "News reports (Border Report, and KRGV on Sept 24, 2026) say he pleaded guilty and was sentenced to three years of probation. No official release or public docket entry confirming that was found, so he stays in Charged only and is not counted as convicted."
+     "check": "Still charged only. No plea or verdict found. Presumed innocent. Two defendants."
     }
    ]
   }
