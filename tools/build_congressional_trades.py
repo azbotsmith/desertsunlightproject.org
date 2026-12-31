@@ -38,6 +38,11 @@ trades = copy.deepcopy(original)
 apply_first(trades)
 apply_v5(trades)
 assert len(trades) == len(original)
+import importlib.util
+_spec = importlib.util.spec_from_file_location("correct_mccaul_spouse_sales", SITE / "tools/correct_mccaul_spouse_sales.py")
+mccaul_sales = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(mccaul_sales)
+mccaul_sales_indices = mccaul_sales.apply(trades)
 # v5 remains the snapshot assigned to Mimir. v6 reflects Claude's corrections.
 FLAG_VERSION = "v6" if (SRC / "flags_v6.csv").exists() else "v5"
 flags = readcsv(SRC / f"flags_{FLAG_VERSION}.csv")
@@ -419,6 +424,20 @@ def is_scanned(t):
 def match_trade(t):
     cs = [i for i in lookup[tkey(t)] if i not in used]
     if not cs:
+        k = tkey(t)
+        if t.get("type") == "Purchase" and any(mccaul_sales.matches(t, c) for c in mccaul_sales.ROWS):
+            corrected_key = (k[0], k[1], k[2], "Sale", k[4], k[5])
+            cs = [i for i in lookup[corrected_key] if i not in used and i in mccaul_sales_indices]
+        elif FLAG_VERSION == "v6":
+            legacy = {
+              ('Tony Wied', '2025-12-17', 'ADBE', 'Sale (Partial)', '$100,001 - $250,000', 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/8221297.pdf'):
+              ('Tony Wied', '2025-12-17', 'ADBE', 'Sale (Partial)', '$50,001 - $100,000', 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/8221297.pdf'),
+              ('Michael T. McCaul', '2025-06-27', 'TPR', 'Purchase', '$100,001 - $250,000', 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/8221173.pdf'):
+              ('Michael T. McCaul', '2025-06-27', 'TPR', 'Sale', '$100,001 - $250,000', 'https://disclosures-clerk.house.gov/public_disc/ptr-pdfs/2025/8221173.pdf'),
+            }
+            if k in legacy:
+                cs = [i for i in lookup[legacy[k]] if i not in used and trades[i].get("asset") == t.get("asset")]
+    if not cs:
         raise SystemExit("Could not connect a flagged trade to its filing record: " + str(tkey(t)))
     cs.sort(key=lambda i: (trades[i].get("asset") != t.get("asset"), trades[i].get("owner") != t.get("owner")))
     used.add(cs[0])
@@ -427,14 +446,22 @@ def match_trade(t):
 for r in flags:
     fs = r["_fs"]
     indices = [match_trade(f["t"]) for f in fs]
+    def old_mccaul_direction(f, i):
+        return i in mccaul_sales_indices and f["t"].get("type") != "Sale"
+
     retained=[(f,i) for n,(f,i) in enumerate(zip(fs,indices))
-              if n==0 or ((r["_id"],ticker(f["t"].get("ticker"))) not in secondary_cuts
-                          and i not in claude_corrected)]
+              if (n==0 or ((r["_id"],ticker(f["t"].get("ticker"))) not in secondary_cuts
+                          and i not in claude_corrected))
+              and not old_mccaul_direction(f,i)]
+    first_is_old_mccaul=bool(fs) and old_mccaul_direction(fs[0],indices[0])
+    removed_mccaul_sales=[i for f,i in zip(fs,indices) if old_mccaul_direction(f,i)]
     fs=[f for f,i in retained]
     indices=[i for f,i in retained]
     v = qc.get(r["_id"], "pending")
     if v in ("cut", "pending"):
         continue  # Launch rule (Donovan, 2026-12-29): show only reviewer-checked flags.
+    if first_is_old_mccaul:
+        raise SystemExit("A displayed flag still treats a corrected McCaul sale as a purchase; review required. No output written.")
     gap = int(r["days_event_minus_trade"])
     when = ("on the same day as" if gap == 0 else
             f"{abs(gap)} {'day' if abs(gap)==1 else 'days'} {'before' if gap > 0 else 'after'}")
@@ -469,6 +496,14 @@ for r in flags:
             reason=reason.replace("routine ","").replace("a Amazon","an Amazon").replace("Microsoft call option sales and purchases of matching sizes on the same day, alongside a Microsoft order","Microsoft call option sales and purchases of matching sizes on the same day, and an order")
             reason=reason.replace("passive ETFs","passive exchange-traded funds (funds that hold many investments)")
             notes.append("Review note: "+reason)
+    for corrected_i in removed_mccaul_sales:
+        ct = trades[corrected_i]
+        if ct["ticker"] == "KHC" and ct["trade_date"] == "2025-05-19" and r["ticker"] == "MRK":
+            text = "The same day, the spouse sold Kraft Heinz shares worth $100,001 to $250,000. That sale is listed with the reported trades, separately from this Merck purchase."
+        else:
+            text = "A trade previously grouped here was corrected to a sale after checking the original filing. It is listed with the reported trades."
+        if text not in notes:
+            notes.append(text)
     title = r["event_title"]
     if kind == "Federal contract":
         title = re.sub(r", \$[\d,]+(?:\.\d+)?:", ":", title, count=1)
@@ -548,6 +583,8 @@ for i,t in enumerate(trades):
         note=display_corrections[i]
     if i in claude_corrected:
         note="Corrected by a reviewer after checking the scanned filing."
+    if i in mccaul_sales_indices:
+        note="Direction corrected by the reviewer after checking the scanned filing: this was a sale."
     packed.append([
         member_ids[t.get("bioguide") or t["member_name"]],
         enc(owners.get(t["owner"],t["owner"])),
